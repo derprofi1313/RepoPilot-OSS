@@ -1,0 +1,3968 @@
+{
+  "schemaVersion": "1.0.0",
+  "repoName": "sample-node-project",
+  "analyzedAt": "2026-03-30",
+  "version": "1.0.0",
+  "analysisMode": {
+    "aiAssisted": false,
+    "provider": null,
+    "model": null,
+    "synthesisSource": "static",
+    "synthesisTimestamp": null
+  },
+  "description": {
+    "value": "A sample Node.js project for testing RepoPilot analysis",
+    "confidence": "high",
+    "source": "package.json description"
+  },
+  "fileCount": 19,
+  "directoryCount": 6,
+  "languages": [
+    {
+      "name": "TypeScript",
+      "percentage": 71,
+      "extensions": [
+        ".ts"
+      ],
+      "fileCount": 5
+    },
+    {
+      "name": "JavaScript",
+      "percentage": 14,
+      "extensions": [
+        ".js"
+      ],
+      "fileCount": 1
+    },
+    {
+      "name": "SQL",
+      "percentage": 14,
+      "extensions": [
+        ".sql"
+      ],
+      "fileCount": 1
+    }
+  ],
+  "packageManagers": [
+    {
+      "name": "npm",
+      "configFile": "package.json"
+    }
+  ],
+  "buildSystems": [
+    {
+      "name": "npm scripts",
+      "configFile": "package.json",
+      "buildCommands": [
+        {
+          "value": "npm run build",
+          "confidence": "high",
+          "source": "package.json scripts.build",
+          "note": "Runs: tsc"
+        }
+      ]
+    }
+  ],
+  "testSystems": [
+    {
+      "framework": "vitest",
+      "configFile": "vitest.config.ts",
+      "testCommands": [
+        {
+          "value": "npm test",
+          "confidence": "high",
+          "source": "package.json scripts.test",
+          "note": "Runs: vitest run"
+        },
+        {
+          "value": "npx vitest run",
+          "confidence": "high",
+          "source": "vitest.config"
+        }
+      ],
+      "testDirectories": [
+        "tests"
+      ]
+    }
+  ],
+  "linting": [
+    {
+      "tool": "ESLint",
+      "configFile": "eslint.config.js",
+      "command": {
+        "value": "npm run lint",
+        "confidence": "high",
+        "source": "package.json scripts.lint"
+      }
+    },
+    {
+      "tool": "Prettier",
+      "configFile": ".prettierrc",
+      "command": {
+        "value": "npm run format",
+        "confidence": "high",
+        "source": "package.json scripts.format"
+      }
+    }
+  ],
+  "ci": [
+    {
+      "platform": "GitHub Actions",
+      "configFile": ".github/workflows/ci.yml",
+      "triggerKeys": [
+        "push",
+        "pull_request"
+      ],
+      "triggerSummary": "Runs on pushes and pull requests."
+    }
+  ],
+  "defaultBranch": null,
+  "safeCommands": [
+    {
+      "command": "npm test",
+      "purpose": "Run vitest tests",
+      "confidence": "high",
+      "risk": "read-only",
+      "safe": true,
+      "writesToWorkspace": false,
+      "changesExternalState": false,
+      "requiresConfirmation": false,
+      "source": "package.json scripts.test",
+      "rationale": "Classified as read-only from command source."
+    },
+    {
+      "command": "npm run lint",
+      "purpose": "Run ESLint",
+      "confidence": "high",
+      "risk": "read-only",
+      "safe": true,
+      "writesToWorkspace": false,
+      "changesExternalState": false,
+      "requiresConfirmation": false,
+      "source": "package.json scripts.lint",
+      "rationale": "Classified as read-only from command source."
+    },
+    {
+      "command": "npm run format",
+      "purpose": "Run Prettier",
+      "confidence": "high",
+      "risk": "workspace-write",
+      "safe": false,
+      "writesToWorkspace": true,
+      "changesExternalState": false,
+      "requiresConfirmation": false,
+      "source": "package.json scripts.format",
+      "rationale": "Contains formatting/fix keywords that write files."
+    },
+    {
+      "command": "npm run build",
+      "purpose": "Build with npm scripts",
+      "confidence": "high",
+      "risk": "workspace-write",
+      "safe": false,
+      "writesToWorkspace": true,
+      "changesExternalState": false,
+      "requiresConfirmation": false,
+      "source": "package.json scripts.build",
+      "rationale": "Classified as workspace-write from command source."
+    },
+    {
+      "command": "npm run typecheck",
+      "purpose": "Run type checking",
+      "confidence": "high",
+      "risk": "read-only",
+      "safe": true,
+      "writesToWorkspace": false,
+      "changesExternalState": false,
+      "requiresConfirmation": false,
+      "source": "package.json scripts.typecheck",
+      "rationale": "Classified as read-only from command source."
+    }
+  ],
+  "workflow": {
+    "validationSteps": [
+      {
+        "command": "npm run typecheck",
+        "purpose": "Type check",
+        "required": true,
+        "confidence": "high"
+      },
+      {
+        "command": "npm run lint",
+        "purpose": "Lint (ESLint)",
+        "required": true,
+        "confidence": "high"
+      },
+      {
+        "command": "npm test",
+        "purpose": "Run vitest tests",
+        "required": true,
+        "confidence": "high"
+      },
+      {
+        "command": "npm run build",
+        "purpose": "Build (npm scripts)",
+        "required": false,
+        "confidence": "high"
+      }
+    ],
+    "readFirst": [
+      "README.md",
+      "CONTRIBUTING.md",
+      "src/index.ts",
+      "package.json"
+    ],
+    "prExpectations": [
+      "Run required validation steps and report results in the PR summary.",
+      "Do not merge behavior changes without test evidence.",
+      "TypeScript changes must type-check before review.",
+      "Follow the repository rules in CONTRIBUTING.md.",
+      "Respect CODEOWNERS requirements for affected paths.",
+      "Keep each PR tightly scoped to one logical change.",
+      "Document assumptions and unresolved uncertainty for maintainer review."
+    ],
+    "changeApproach": [
+      "Prefer evidence from repository files and tests over assumptions.",
+      "If intent is unclear after reading context files, stop and ask the maintainer before editing.",
+      "Avoid broad refactors unless explicitly requested by the task.",
+      "Keep diffs small, reviewable, and easy to roll back.",
+      "Match validation scope to change scope: minimal checks for docs-only edits, full checks for code changes.",
+      "Treat these paths as high-risk by default: `migrations`, `.github/workflows`.",
+      "After structural changes, run an optional build to catch integration regressions."
+    ]
+  },
+  "cautionAreas": [
+    {
+      "path": "migrations",
+      "reason": "Database migrations can be destructive and order-dependent",
+      "confidence": "high"
+    },
+    {
+      "path": ".github/workflows",
+      "reason": "CI/CD changes affect the build pipeline for all contributors",
+      "confidence": "high"
+    }
+  ],
+  "unknowns": [
+    {
+      "area": "Release process",
+      "question": "No release process detected. How are new versions published?"
+    },
+    {
+      "area": "Default branch",
+      "question": "Could not determine the default branch. What branch should PRs target?"
+    }
+  ],
+  "projectPurpose": {
+    "summary": "This repository appears to be a test-harness fixture primarily in TypeScript whose primary value is exercising repository-analysis behavior across realistic project signals rather than delivering a standalone product. Key codebase areas include Core Runtime, Service or API Boundary, and Data and Migration Layer. Runtime entrypoint signals center on `src/server.ts` and `src/index.ts`. Even when metadata references analysis tooling, this scanned repository appears to be the target fixture, not the analyzer implementation itself.",
+    "confidence": "high",
+    "observedSignals": [
+      "Description states: \"A sample Node.js project for testing RepoPilot analysis\".",
+      "README opening description: \"A sample project used for testing RepoPilot repository analysis.\".",
+      "Manifest main entry: \"dist/index.js\".",
+      "Manifest scripts include: build, test, lint, typecheck.",
+      "Primary language is TypeScript (71% of scanned files).",
+      "Test framework evidence: vitest.",
+      "Lint/format tools detected: ESLint, Prettier.",
+      "Build system signals: npm scripts."
+    ],
+    "inferredSignals": [
+      "Fixture/example keywords found in repo metadata.",
+      "Testing/validation intent language detected.",
+      "Strong explicit fixture/test-target identity language (1 signals).",
+      "Breadth-of-signals pattern: repository covers backend, frontend, tests, migrations, and CI — consistent with intentional signal diversity for testing.",
+      "Runtime shape detected as backend service with data/migration layer with test harness, but repository kind is classified as test-harness."
+    ],
+    "evidence": [
+      "package.json description",
+      "README.md",
+      "package.json",
+      "CONTRIBUTING.md",
+      ".github/workflows/ci.yml",
+      "src/index.ts",
+      "src/server.ts",
+      "src/utils/helpers.ts",
+      "migrations/001_init.sql",
+      "tests/index.test.ts",
+      "CODEOWNERS"
+    ]
+  },
+  "repositoryInventory": {
+    "repositoryScale": "small",
+    "filesInventoried": 19,
+    "meaningfulFiles": 14,
+    "totalMeaningfulLines": 94,
+    "fullReadFeasible": true,
+    "classificationSummary": [
+      {
+        "role": "configuration",
+        "count": 4
+      },
+      {
+        "role": "generated-low-signal",
+        "count": 4
+      },
+      {
+        "role": "contributor-workflow",
+        "count": 2
+      },
+      {
+        "role": "docs",
+        "count": 2
+      },
+      {
+        "role": "entrypoint",
+        "count": 2
+      },
+      {
+        "role": "ci-workflow",
+        "count": 1
+      },
+      {
+        "role": "manifest",
+        "count": 1
+      },
+      {
+        "role": "migrations",
+        "count": 1
+      },
+      {
+        "role": "shared-utility",
+        "count": 1
+      },
+      {
+        "role": "tests",
+        "count": 1
+      }
+    ],
+    "coverageSummary": {
+      "repositoryScale": "small",
+      "filesInventoried": 19,
+      "meaningfulFiles": 14,
+      "totalMeaningfulLines": 94,
+      "filesSelectedForDeepReading": 14,
+      "filesFullyRead": 14,
+      "filesPartiallyRead": 0,
+      "filesSummarized": 0,
+      "filesExcluded": 5,
+      "filesDeliveredToAI": 0,
+      "chunksPrepared": 14,
+      "chunksDeliveredToAI": 0,
+      "fullReadFeasible": true,
+      "strategySummary": "Repository classified as small; full reading is feasible, so all meaningful text files are selected for direct analysis (14 files, 14 chunk slices).",
+      "excluded": [
+        {
+          "path": ".prettierrc",
+          "reason": "File was inventoried but not selected for deep semantic reading."
+        },
+        {
+          "path": "CLAUDE.md",
+          "reason": "Generated or build artifact; excluded from semantic analysis."
+        },
+        {
+          "path": "REPO-BRIEF.md",
+          "reason": "Generated or build artifact; excluded from semantic analysis."
+        },
+        {
+          "path": "report.json",
+          "reason": "Generated or build artifact; excluded from semantic analysis."
+        },
+        {
+          "path": "report.md",
+          "reason": "Generated or build artifact; excluded from semantic analysis."
+        }
+      ],
+      "uncoveredHighImportanceFiles": []
+    },
+    "readPlan": {
+      "repositoryScale": "small",
+      "fullReadFeasible": true,
+      "strategySummary": "Repository classified as small; full reading is feasible, so all meaningful text files are selected for direct analysis (14 files, 14 chunk slices).",
+      "stageOrder": [
+        "repository-identity",
+        "codebase-structure",
+        "edit-risk-workflow",
+        "review-contradiction",
+        "final-synthesis"
+      ],
+      "stageSummaries": [
+        {
+          "pass": "repository-identity",
+          "fileCount": 9,
+          "chunkCount": 9,
+          "rationale": "Identity pass reads manifest, docs, workflow anchors, and related runtime files because full coverage is feasible."
+        },
+        {
+          "pass": "codebase-structure",
+          "fileCount": 3,
+          "chunkCount": 3,
+          "rationale": "Structure pass reads entrypoints, central modules, and supporting runtime surfaces using direct file content and chunked expansion when needed."
+        },
+        {
+          "pass": "edit-risk-workflow",
+          "fileCount": 6,
+          "chunkCount": 6,
+          "rationale": "Risk pass reads tests, migrations, CI, and configuration files to ground validation and change-impact guidance."
+        },
+        {
+          "pass": "review-contradiction",
+          "fileCount": 14,
+          "chunkCount": 14,
+          "rationale": "Review pass revisits high-signal evidence to challenge overconfident conclusions and normalize contradictions."
+        },
+        {
+          "pass": "final-synthesis",
+          "fileCount": 14,
+          "chunkCount": 14,
+          "rationale": "Final synthesis pass consumes prior structured pass outputs and their evidence trace instead of inventing new claims."
+        }
+      ],
+      "items": [
+        {
+          "path": "package.json",
+          "readMode": "full",
+          "includeInEvidence": true,
+          "passes": [
+            "repository-identity",
+            "review-contradiction",
+            "final-synthesis"
+          ],
+          "reason": "Manifest file anchors repository identity, dependencies, scripts, and release metadata.",
+          "importanceScore": 100,
+          "chunkIds": [
+            "package.json#chunk-1"
+          ]
+        },
+        {
+          "path": "src/index.ts",
+          "readMode": "full",
+          "includeInEvidence": true,
+          "passes": [
+            "codebase-structure",
+            "review-contradiction",
+            "final-synthesis"
+          ],
+          "reason": "Likely runtime entrypoint with high architectural leverage.",
+          "importanceScore": 100,
+          "chunkIds": [
+            "src/index.ts#chunk-1"
+          ]
+        },
+        {
+          "path": "src/server.ts",
+          "readMode": "full",
+          "includeInEvidence": true,
+          "passes": [
+            "codebase-structure",
+            "review-contradiction",
+            "final-synthesis"
+          ],
+          "reason": "Likely runtime entrypoint with high architectural leverage.",
+          "importanceScore": 100,
+          "chunkIds": [
+            "src/server.ts#chunk-1"
+          ]
+        },
+        {
+          "path": "README.md",
+          "readMode": "full",
+          "includeInEvidence": true,
+          "passes": [
+            "repository-identity",
+            "review-contradiction",
+            "final-synthesis"
+          ],
+          "reason": "Documentation anchor selected to explain stated repository purpose or workflow.",
+          "importanceScore": 97,
+          "chunkIds": [
+            "README.md#chunk-1"
+          ]
+        },
+        {
+          "path": "LICENSE",
+          "readMode": "full",
+          "includeInEvidence": true,
+          "passes": [
+            "repository-identity",
+            "review-contradiction",
+            "final-synthesis"
+          ],
+          "reason": "Documentation anchor selected to explain stated repository purpose or workflow.",
+          "importanceScore": 87,
+          "chunkIds": [
+            "LICENSE#chunk-1"
+          ]
+        },
+        {
+          "path": "vitest.config.ts",
+          "readMode": "full",
+          "includeInEvidence": true,
+          "passes": [
+            "repository-identity",
+            "edit-risk-workflow",
+            "review-contradiction",
+            "final-synthesis"
+          ],
+          "reason": "Configuration file selected because it shapes tooling, build, or runtime behavior.",
+          "importanceScore": 87,
+          "chunkIds": [
+            "vitest.config.ts#chunk-1"
+          ]
+        },
+        {
+          "path": "eslint.config.js",
+          "readMode": "full",
+          "includeInEvidence": true,
+          "passes": [
+            "repository-identity",
+            "edit-risk-workflow",
+            "review-contradiction",
+            "final-synthesis"
+          ],
+          "reason": "Configuration file selected because it shapes tooling, build, or runtime behavior.",
+          "importanceScore": 86,
+          "chunkIds": [
+            "eslint.config.js#chunk-1"
+          ]
+        },
+        {
+          "path": "tests/index.test.ts",
+          "readMode": "full",
+          "includeInEvidence": true,
+          "passes": [
+            "edit-risk-workflow",
+            "review-contradiction",
+            "final-synthesis"
+          ],
+          "reason": "Test file selected to validate behavior, workflow assumptions, and change risk.",
+          "importanceScore": 85,
+          "chunkIds": [
+            "tests/index.test.ts#chunk-1"
+          ]
+        },
+        {
+          "path": "tsconfig.json",
+          "readMode": "full",
+          "includeInEvidence": true,
+          "passes": [
+            "repository-identity",
+            "edit-risk-workflow",
+            "review-contradiction",
+            "final-synthesis"
+          ],
+          "reason": "Configuration file selected because it shapes tooling, build, or runtime behavior.",
+          "importanceScore": 85,
+          "chunkIds": [
+            "tsconfig.json#chunk-1"
+          ]
+        },
+        {
+          "path": "migrations/001_init.sql",
+          "readMode": "full",
+          "includeInEvidence": true,
+          "passes": [
+            "edit-risk-workflow",
+            "review-contradiction",
+            "final-synthesis"
+          ],
+          "reason": "Migration or schema file selected because it carries elevated change risk.",
+          "importanceScore": 82,
+          "chunkIds": [
+            "migrations/001_init.sql#chunk-1"
+          ]
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "readMode": "full",
+          "includeInEvidence": true,
+          "passes": [
+            "repository-identity",
+            "edit-risk-workflow",
+            "review-contradiction",
+            "final-synthesis"
+          ],
+          "reason": "Workflow file selected to ground validation and release assumptions.",
+          "importanceScore": 78,
+          "chunkIds": [
+            ".github/workflows/ci.yml#chunk-1"
+          ]
+        },
+        {
+          "path": "src/utils/helpers.ts",
+          "readMode": "full",
+          "includeInEvidence": true,
+          "passes": [
+            "codebase-structure",
+            "review-contradiction",
+            "final-synthesis"
+          ],
+          "reason": "Supporting utility selected because it is imported by central runtime paths.",
+          "importanceScore": 69,
+          "chunkIds": [
+            "src/utils/helpers.ts#chunk-1"
+          ]
+        },
+        {
+          "path": "CODEOWNERS",
+          "readMode": "full",
+          "includeInEvidence": true,
+          "passes": [
+            "repository-identity",
+            "review-contradiction",
+            "final-synthesis"
+          ],
+          "reason": "Contributor workflow file selected to ground maintainer and PR expectations.",
+          "importanceScore": 65,
+          "chunkIds": [
+            "CODEOWNERS#chunk-1"
+          ]
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "readMode": "full",
+          "includeInEvidence": true,
+          "passes": [
+            "repository-identity",
+            "review-contradiction",
+            "final-synthesis"
+          ],
+          "reason": "Contributor workflow file selected to ground maintainer and PR expectations.",
+          "importanceScore": 65,
+          "chunkIds": [
+            "CONTRIBUTING.md#chunk-1"
+          ]
+        }
+      ]
+    },
+    "readTrace": [
+      {
+        "path": ".github/workflows/ci.yml",
+        "readMode": "full",
+        "deliveredToAI": false,
+        "deliveredAs": "not-delivered",
+        "passes": [
+          "repository-identity",
+          "edit-risk-workflow",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "chunkIds": [
+          ".github/workflows/ci.yml#chunk-1"
+        ],
+        "reason": "Workflow file selected to ground validation and release assumptions."
+      },
+      {
+        "path": ".prettierrc",
+        "readMode": "skip",
+        "deliveredToAI": false,
+        "deliveredAs": "not-delivered",
+        "passes": [],
+        "chunkIds": [],
+        "reason": "File was inventoried but not selected for deep semantic reading."
+      },
+      {
+        "path": "CLAUDE.md",
+        "readMode": "skip",
+        "deliveredToAI": false,
+        "deliveredAs": "not-delivered",
+        "passes": [],
+        "chunkIds": [],
+        "reason": "Generated or build artifact; excluded from semantic analysis."
+      },
+      {
+        "path": "CODEOWNERS",
+        "readMode": "full",
+        "deliveredToAI": false,
+        "deliveredAs": "not-delivered",
+        "passes": [
+          "repository-identity",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "chunkIds": [
+          "CODEOWNERS#chunk-1"
+        ],
+        "reason": "Contributor workflow file selected to ground maintainer and PR expectations."
+      },
+      {
+        "path": "CONTRIBUTING.md",
+        "readMode": "full",
+        "deliveredToAI": false,
+        "deliveredAs": "not-delivered",
+        "passes": [
+          "repository-identity",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "chunkIds": [
+          "CONTRIBUTING.md#chunk-1"
+        ],
+        "reason": "Contributor workflow file selected to ground maintainer and PR expectations."
+      },
+      {
+        "path": "LICENSE",
+        "readMode": "full",
+        "deliveredToAI": false,
+        "deliveredAs": "not-delivered",
+        "passes": [
+          "repository-identity",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "chunkIds": [
+          "LICENSE#chunk-1"
+        ],
+        "reason": "Documentation anchor selected to explain stated repository purpose or workflow."
+      },
+      {
+        "path": "README.md",
+        "readMode": "full",
+        "deliveredToAI": false,
+        "deliveredAs": "not-delivered",
+        "passes": [
+          "repository-identity",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "chunkIds": [
+          "README.md#chunk-1"
+        ],
+        "reason": "Documentation anchor selected to explain stated repository purpose or workflow."
+      },
+      {
+        "path": "REPO-BRIEF.md",
+        "readMode": "skip",
+        "deliveredToAI": false,
+        "deliveredAs": "not-delivered",
+        "passes": [],
+        "chunkIds": [],
+        "reason": "Generated or build artifact; excluded from semantic analysis."
+      },
+      {
+        "path": "eslint.config.js",
+        "readMode": "full",
+        "deliveredToAI": false,
+        "deliveredAs": "not-delivered",
+        "passes": [
+          "repository-identity",
+          "edit-risk-workflow",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "chunkIds": [
+          "eslint.config.js#chunk-1"
+        ],
+        "reason": "Configuration file selected because it shapes tooling, build, or runtime behavior."
+      },
+      {
+        "path": "migrations/001_init.sql",
+        "readMode": "full",
+        "deliveredToAI": false,
+        "deliveredAs": "not-delivered",
+        "passes": [
+          "edit-risk-workflow",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "chunkIds": [
+          "migrations/001_init.sql#chunk-1"
+        ],
+        "reason": "Migration or schema file selected because it carries elevated change risk."
+      },
+      {
+        "path": "package.json",
+        "readMode": "full",
+        "deliveredToAI": false,
+        "deliveredAs": "not-delivered",
+        "passes": [
+          "repository-identity",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "chunkIds": [
+          "package.json#chunk-1"
+        ],
+        "reason": "Manifest file anchors repository identity, dependencies, scripts, and release metadata."
+      },
+      {
+        "path": "report.json",
+        "readMode": "skip",
+        "deliveredToAI": false,
+        "deliveredAs": "not-delivered",
+        "passes": [],
+        "chunkIds": [],
+        "reason": "Generated or build artifact; excluded from semantic analysis."
+      },
+      {
+        "path": "report.md",
+        "readMode": "skip",
+        "deliveredToAI": false,
+        "deliveredAs": "not-delivered",
+        "passes": [],
+        "chunkIds": [],
+        "reason": "Generated or build artifact; excluded from semantic analysis."
+      },
+      {
+        "path": "src/index.ts",
+        "readMode": "full",
+        "deliveredToAI": false,
+        "deliveredAs": "not-delivered",
+        "passes": [
+          "codebase-structure",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "chunkIds": [
+          "src/index.ts#chunk-1"
+        ],
+        "reason": "Likely runtime entrypoint with high architectural leverage."
+      },
+      {
+        "path": "src/server.ts",
+        "readMode": "full",
+        "deliveredToAI": false,
+        "deliveredAs": "not-delivered",
+        "passes": [
+          "codebase-structure",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "chunkIds": [
+          "src/server.ts#chunk-1"
+        ],
+        "reason": "Likely runtime entrypoint with high architectural leverage."
+      },
+      {
+        "path": "src/utils/helpers.ts",
+        "readMode": "full",
+        "deliveredToAI": false,
+        "deliveredAs": "not-delivered",
+        "passes": [
+          "codebase-structure",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "chunkIds": [
+          "src/utils/helpers.ts#chunk-1"
+        ],
+        "reason": "Supporting utility selected because it is imported by central runtime paths."
+      },
+      {
+        "path": "tests/index.test.ts",
+        "readMode": "full",
+        "deliveredToAI": false,
+        "deliveredAs": "not-delivered",
+        "passes": [
+          "edit-risk-workflow",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "chunkIds": [
+          "tests/index.test.ts#chunk-1"
+        ],
+        "reason": "Test file selected to validate behavior, workflow assumptions, and change risk."
+      },
+      {
+        "path": "tsconfig.json",
+        "readMode": "full",
+        "deliveredToAI": false,
+        "deliveredAs": "not-delivered",
+        "passes": [
+          "repository-identity",
+          "edit-risk-workflow",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "chunkIds": [
+          "tsconfig.json#chunk-1"
+        ],
+        "reason": "Configuration file selected because it shapes tooling, build, or runtime behavior."
+      },
+      {
+        "path": "vitest.config.ts",
+        "readMode": "full",
+        "deliveredToAI": false,
+        "deliveredAs": "not-delivered",
+        "passes": [
+          "repository-identity",
+          "edit-risk-workflow",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "chunkIds": [
+          "vitest.config.ts#chunk-1"
+        ],
+        "reason": "Configuration file selected because it shapes tooling, build, or runtime behavior."
+      }
+    ],
+    "topClassifiedFiles": [
+      {
+        "path": "package.json",
+        "kind": "manifest",
+        "role": "manifest",
+        "importanceScore": 100,
+        "confidence": "high",
+        "inclusionReason": "Manifest file anchors repository identity, dependencies, scripts, and release metadata.",
+        "classificationReason": "Recognized as manifest: package.json is a known package manifest file.",
+        "readMode": "full",
+        "includeInEvidence": true,
+        "passes": [
+          "repository-identity",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "text": true,
+        "generated": false,
+        "relevant": true,
+        "lineCount": 23,
+        "byteCount": 501,
+        "chunkCount": 1
+      },
+      {
+        "path": "src/index.ts",
+        "kind": "source-code",
+        "role": "entrypoint",
+        "importanceScore": 100,
+        "confidence": "high",
+        "inclusionReason": "Likely runtime entrypoint with high architectural leverage.",
+        "classificationReason": "Source code: located in primary source directory (src/).",
+        "readMode": "full",
+        "includeInEvidence": true,
+        "passes": [
+          "codebase-structure",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "text": true,
+        "generated": false,
+        "relevant": true,
+        "lineCount": 4,
+        "byteCount": 76,
+        "chunkCount": 1
+      },
+      {
+        "path": "src/server.ts",
+        "kind": "source-code",
+        "role": "entrypoint",
+        "importanceScore": 100,
+        "confidence": "high",
+        "inclusionReason": "Likely runtime entrypoint with high architectural leverage.",
+        "classificationReason": "Source code: located in primary source directory (src/).",
+        "readMode": "full",
+        "includeInEvidence": true,
+        "passes": [
+          "codebase-structure",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "text": true,
+        "generated": false,
+        "relevant": true,
+        "lineCount": 7,
+        "byteCount": 165,
+        "chunkCount": 1
+      },
+      {
+        "path": "README.md",
+        "kind": "documentation",
+        "role": "docs",
+        "importanceScore": 97,
+        "confidence": "medium",
+        "inclusionReason": "Documentation anchor selected to explain stated repository purpose or workflow.",
+        "classificationReason": "Documentation: README.md is a recognized documentation file.",
+        "readMode": "full",
+        "includeInEvidence": true,
+        "passes": [
+          "repository-identity",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "text": true,
+        "generated": false,
+        "relevant": true,
+        "lineCount": 8,
+        "byteCount": 153,
+        "chunkCount": 1
+      },
+      {
+        "path": "LICENSE",
+        "kind": "documentation",
+        "role": "docs",
+        "importanceScore": 87,
+        "confidence": "medium",
+        "inclusionReason": "Documentation anchor selected to explain stated repository purpose or workflow.",
+        "classificationReason": "Documentation: LICENSE is a recognized documentation file.",
+        "readMode": "full",
+        "includeInEvidence": true,
+        "passes": [
+          "repository-identity",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "text": true,
+        "generated": false,
+        "relevant": true,
+        "lineCount": 2,
+        "byteCount": 12,
+        "chunkCount": 1
+      },
+      {
+        "path": "vitest.config.ts",
+        "kind": "configuration",
+        "role": "configuration",
+        "importanceScore": 87,
+        "confidence": "high",
+        "inclusionReason": "Configuration file selected because it shapes tooling, build, or runtime behavior.",
+        "classificationReason": "Configuration: vitest.config.ts matches known tool configuration pattern.",
+        "readMode": "full",
+        "includeInEvidence": true,
+        "passes": [
+          "repository-identity",
+          "edit-risk-workflow",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "text": true,
+        "generated": false,
+        "relevant": true,
+        "lineCount": 3,
+        "byteCount": 104,
+        "chunkCount": 1
+      },
+      {
+        "path": "eslint.config.js",
+        "kind": "configuration",
+        "role": "configuration",
+        "importanceScore": 86,
+        "confidence": "high",
+        "inclusionReason": "Configuration file selected because it shapes tooling, build, or runtime behavior.",
+        "classificationReason": "Configuration: eslint.config.js matches known tool configuration pattern.",
+        "readMode": "full",
+        "includeInEvidence": true,
+        "passes": [
+          "repository-identity",
+          "edit-risk-workflow",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "text": true,
+        "generated": false,
+        "relevant": true,
+        "lineCount": 2,
+        "byteCount": 58,
+        "chunkCount": 1
+      },
+      {
+        "path": "tests/index.test.ts",
+        "kind": "test",
+        "role": "tests",
+        "importanceScore": 85,
+        "confidence": "high",
+        "inclusionReason": "Test file selected to validate behavior, workflow assumptions, and change risk.",
+        "classificationReason": "Test file: filename matches test/spec pattern.",
+        "readMode": "full",
+        "includeInEvidence": true,
+        "passes": [
+          "edit-risk-workflow",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "text": true,
+        "generated": false,
+        "relevant": true,
+        "lineCount": 9,
+        "byteCount": 210,
+        "chunkCount": 1
+      },
+      {
+        "path": "tsconfig.json",
+        "kind": "configuration",
+        "role": "configuration",
+        "importanceScore": 85,
+        "confidence": "high",
+        "inclusionReason": "Configuration file selected because it shapes tooling, build, or runtime behavior.",
+        "classificationReason": "Configuration: tsconfig.json matches known tool configuration pattern.",
+        "readMode": "full",
+        "includeInEvidence": true,
+        "passes": [
+          "repository-identity",
+          "edit-risk-workflow",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "text": true,
+        "generated": false,
+        "relevant": true,
+        "lineCount": 9,
+        "byteCount": 120,
+        "chunkCount": 1
+      },
+      {
+        "path": ".prettierrc",
+        "kind": "configuration",
+        "role": "configuration",
+        "importanceScore": 83,
+        "confidence": "high",
+        "inclusionReason": "File was inventoried but not selected for deep semantic reading.",
+        "classificationReason": "Configuration: .prettierrc matches known tool configuration pattern.",
+        "readMode": "skip",
+        "includeInEvidence": false,
+        "passes": [],
+        "text": false,
+        "generated": false,
+        "relevant": false,
+        "lineCount": 0,
+        "byteCount": 0,
+        "chunkCount": 0,
+        "excludedReason": "File was inventoried but not selected for deep semantic reading."
+      },
+      {
+        "path": "migrations/001_init.sql",
+        "kind": "migration",
+        "role": "migrations",
+        "importanceScore": 82,
+        "confidence": "medium",
+        "inclusionReason": "Migration or schema file selected because it carries elevated change risk.",
+        "classificationReason": "Migration: path or filename indicates database migration.",
+        "readMode": "full",
+        "includeInEvidence": true,
+        "passes": [
+          "edit-risk-workflow",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "text": true,
+        "generated": false,
+        "relevant": true,
+        "lineCount": 2,
+        "byteCount": 64,
+        "chunkCount": 1
+      },
+      {
+        "path": ".github/workflows/ci.yml",
+        "kind": "ci-workflow",
+        "role": "ci-workflow",
+        "importanceScore": 78,
+        "confidence": "high",
+        "inclusionReason": "Workflow file selected to ground validation and release assumptions.",
+        "classificationReason": "CI workflow: located in CI/CD configuration path.",
+        "readMode": "full",
+        "includeInEvidence": true,
+        "passes": [
+          "repository-identity",
+          "edit-risk-workflow",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "text": true,
+        "generated": false,
+        "relevant": true,
+        "lineCount": 12,
+        "byteCount": 224,
+        "chunkCount": 1
+      },
+      {
+        "path": "src/utils/helpers.ts",
+        "kind": "source-code",
+        "role": "shared-utility",
+        "importanceScore": 69,
+        "confidence": "low",
+        "inclusionReason": "Supporting utility selected because it is imported by central runtime paths.",
+        "classificationReason": "Source code: located in primary source directory (src/).",
+        "readMode": "full",
+        "includeInEvidence": true,
+        "passes": [
+          "codebase-structure",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "text": true,
+        "generated": false,
+        "relevant": true,
+        "lineCount": 4,
+        "byteCount": 99,
+        "chunkCount": 1
+      },
+      {
+        "path": "CODEOWNERS",
+        "kind": "documentation",
+        "role": "contributor-workflow",
+        "importanceScore": 65,
+        "confidence": "low",
+        "inclusionReason": "Contributor workflow file selected to ground maintainer and PR expectations.",
+        "classificationReason": "Documentation: CODEOWNERS is a contributor-workflow file.",
+        "readMode": "full",
+        "includeInEvidence": true,
+        "passes": [
+          "repository-identity",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "text": true,
+        "generated": false,
+        "relevant": true,
+        "lineCount": 4,
+        "byteCount": 53,
+        "chunkCount": 1
+      },
+      {
+        "path": "CONTRIBUTING.md",
+        "kind": "documentation",
+        "role": "contributor-workflow",
+        "importanceScore": 65,
+        "confidence": "low",
+        "inclusionReason": "Contributor workflow file selected to ground maintainer and PR expectations.",
+        "classificationReason": "Documentation: CONTRIBUTING.md is a recognized documentation file.",
+        "readMode": "full",
+        "includeInEvidence": true,
+        "passes": [
+          "repository-identity",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "text": true,
+        "generated": false,
+        "relevant": true,
+        "lineCount": 5,
+        "byteCount": 103,
+        "chunkCount": 1
+      },
+      {
+        "path": "CLAUDE.md",
+        "kind": "generated",
+        "role": "generated-low-signal",
+        "importanceScore": 13,
+        "confidence": "low",
+        "inclusionReason": "Generated or build artifact; excluded from semantic analysis.",
+        "classificationReason": "Generated: CLAUDE.md is a RepoPilot-produced output file excluded from semantic analysis.",
+        "readMode": "skip",
+        "includeInEvidence": false,
+        "passes": [],
+        "text": false,
+        "generated": true,
+        "relevant": false,
+        "lineCount": 6,
+        "byteCount": 143,
+        "chunkCount": 0,
+        "excludedReason": "Generated or build artifact; excluded from semantic analysis."
+      },
+      {
+        "path": "REPO-BRIEF.md",
+        "kind": "generated",
+        "role": "generated-low-signal",
+        "importanceScore": 13,
+        "confidence": "low",
+        "inclusionReason": "Generated or build artifact; excluded from semantic analysis.",
+        "classificationReason": "Generated: REPO-BRIEF.md is a RepoPilot-produced output file excluded from semantic analysis.",
+        "readMode": "skip",
+        "includeInEvidence": false,
+        "passes": [],
+        "text": false,
+        "generated": true,
+        "relevant": false,
+        "lineCount": 6,
+        "byteCount": 94,
+        "chunkCount": 0,
+        "excludedReason": "Generated or build artifact; excluded from semantic analysis."
+      },
+      {
+        "path": "report.json",
+        "kind": "generated",
+        "role": "generated-low-signal",
+        "importanceScore": 13,
+        "confidence": "low",
+        "inclusionReason": "Generated or build artifact; excluded from semantic analysis.",
+        "classificationReason": "Generated: report.json is a RepoPilot-produced output file excluded from semantic analysis.",
+        "readMode": "skip",
+        "includeInEvidence": false,
+        "passes": [],
+        "text": false,
+        "generated": true,
+        "relevant": false,
+        "lineCount": 1,
+        "byteCount": 58,
+        "chunkCount": 0,
+        "excludedReason": "Generated or build artifact; excluded from semantic analysis."
+      },
+      {
+        "path": "report.md",
+        "kind": "generated",
+        "role": "generated-low-signal",
+        "importanceScore": 13,
+        "confidence": "low",
+        "inclusionReason": "Generated or build artifact; excluded from semantic analysis.",
+        "classificationReason": "Generated: report.md is a RepoPilot-produced output file excluded from semantic analysis.",
+        "readMode": "skip",
+        "includeInEvidence": false,
+        "passes": [],
+        "text": false,
+        "generated": true,
+        "relevant": false,
+        "lineCount": 6,
+        "byteCount": 105,
+        "chunkCount": 0,
+        "excludedReason": "Generated or build artifact; excluded from semantic analysis."
+      }
+    ],
+    "preparedChunks": [
+      {
+        "id": ".github/workflows/ci.yml#chunk-1",
+        "filePath": ".github/workflows/ci.yml",
+        "startLine": 1,
+        "endLine": 12,
+        "signalScore": 14,
+        "reason": "Opening chunk; often defines file intent and exported surface.",
+        "includedInPasses": [
+          "repository-identity",
+          "edit-risk-workflow",
+          "review-contradiction",
+          "final-synthesis"
+        ]
+      },
+      {
+        "id": "CODEOWNERS#chunk-1",
+        "filePath": "CODEOWNERS",
+        "startLine": 1,
+        "endLine": 4,
+        "signalScore": 0,
+        "reason": "Opening chunk; often defines file intent and exported surface.",
+        "includedInPasses": [
+          "repository-identity",
+          "review-contradiction",
+          "final-synthesis"
+        ]
+      },
+      {
+        "id": "CONTRIBUTING.md#chunk-1",
+        "filePath": "CONTRIBUTING.md",
+        "startLine": 1,
+        "endLine": 5,
+        "signalScore": 2,
+        "reason": "Opening chunk; often defines file intent and exported surface.",
+        "includedInPasses": [
+          "repository-identity",
+          "review-contradiction",
+          "final-synthesis"
+        ]
+      },
+      {
+        "id": "LICENSE#chunk-1",
+        "filePath": "LICENSE",
+        "startLine": 1,
+        "endLine": 2,
+        "signalScore": 0,
+        "reason": "Opening chunk; often defines file intent and exported surface.",
+        "includedInPasses": [
+          "repository-identity",
+          "review-contradiction",
+          "final-synthesis"
+        ]
+      },
+      {
+        "id": "README.md#chunk-1",
+        "filePath": "README.md",
+        "startLine": 1,
+        "endLine": 8,
+        "signalScore": 2,
+        "reason": "Opening chunk; often defines file intent and exported surface.",
+        "includedInPasses": [
+          "repository-identity",
+          "review-contradiction",
+          "final-synthesis"
+        ]
+      },
+      {
+        "id": "eslint.config.js#chunk-1",
+        "filePath": "eslint.config.js",
+        "startLine": 1,
+        "endLine": 2,
+        "signalScore": 5,
+        "reason": "Opening chunk; often defines file intent and exported surface.",
+        "includedInPasses": [
+          "repository-identity",
+          "edit-risk-workflow",
+          "review-contradiction",
+          "final-synthesis"
+        ]
+      },
+      {
+        "id": "migrations/001_init.sql#chunk-1",
+        "filePath": "migrations/001_init.sql",
+        "startLine": 1,
+        "endLine": 2,
+        "signalScore": 0,
+        "reason": "Opening chunk; often defines file intent and exported surface.",
+        "includedInPasses": [
+          "edit-risk-workflow",
+          "review-contradiction",
+          "final-synthesis"
+        ]
+      },
+      {
+        "id": "package.json#chunk-1",
+        "filePath": "package.json",
+        "startLine": 1,
+        "endLine": 23,
+        "signalScore": 7,
+        "reason": "Opening chunk; often defines file intent and exported surface.",
+        "includedInPasses": [
+          "repository-identity",
+          "review-contradiction",
+          "final-synthesis"
+        ]
+      },
+      {
+        "id": "src/index.ts#chunk-1",
+        "filePath": "src/index.ts",
+        "startLine": 1,
+        "endLine": 4,
+        "signalScore": 9,
+        "reason": "Opening chunk; often defines file intent and exported surface.",
+        "includedInPasses": [
+          "codebase-structure",
+          "review-contradiction",
+          "final-synthesis"
+        ]
+      },
+      {
+        "id": "src/server.ts#chunk-1",
+        "filePath": "src/server.ts",
+        "startLine": 1,
+        "endLine": 7,
+        "signalScore": 9,
+        "reason": "Opening chunk; often defines file intent and exported surface.",
+        "includedInPasses": [
+          "codebase-structure",
+          "review-contradiction",
+          "final-synthesis"
+        ]
+      },
+      {
+        "id": "src/utils/helpers.ts#chunk-1",
+        "filePath": "src/utils/helpers.ts",
+        "startLine": 1,
+        "endLine": 4,
+        "signalScore": 9,
+        "reason": "Opening chunk; often defines file intent and exported surface.",
+        "includedInPasses": [
+          "codebase-structure",
+          "review-contradiction",
+          "final-synthesis"
+        ]
+      },
+      {
+        "id": "tests/index.test.ts#chunk-1",
+        "filePath": "tests/index.test.ts",
+        "startLine": 1,
+        "endLine": 9,
+        "signalScore": 22,
+        "reason": "Opening chunk; often defines file intent and exported surface.",
+        "includedInPasses": [
+          "edit-risk-workflow",
+          "review-contradiction",
+          "final-synthesis"
+        ]
+      },
+      {
+        "id": "tsconfig.json#chunk-1",
+        "filePath": "tsconfig.json",
+        "startLine": 1,
+        "endLine": 9,
+        "signalScore": 0,
+        "reason": "Opening chunk; often defines file intent and exported surface.",
+        "includedInPasses": [
+          "repository-identity",
+          "edit-risk-workflow",
+          "review-contradiction",
+          "final-synthesis"
+        ]
+      },
+      {
+        "id": "vitest.config.ts#chunk-1",
+        "filePath": "vitest.config.ts",
+        "startLine": 1,
+        "endLine": 3,
+        "signalScore": 10,
+        "reason": "Opening chunk; often defines file intent and exported surface.",
+        "includedInPasses": [
+          "repository-identity",
+          "edit-risk-workflow",
+          "review-contradiction",
+          "final-synthesis"
+        ]
+      }
+    ]
+  },
+  "repositoryUnderstanding": {
+    "repositoryPurpose": "This repository appears to be a test-harness fixture primarily in TypeScript whose primary value is exercising repository-analysis behavior across realistic project signals rather than delivering a standalone product. Key codebase areas include Core Runtime, Service or API Boundary, and Data and Migration Layer. Runtime entrypoint signals center on `src/server.ts` and `src/index.ts`. Even when metadata references analysis tooling, this scanned repository appears to be the target fixture, not the analyzer implementation itself.",
+    "repositoryRole": "Test-target repository designed to validate tooling against realistic repository signals.",
+    "repositoryKind": "test-harness",
+    "repositoryKindCandidates": [
+      {
+        "kind": "test-harness",
+        "score": 1,
+        "reasoning": [
+          "Fixture/example keywords found in repo metadata.",
+          "Testing/validation intent language detected.",
+          "Strong explicit fixture/test-target identity language (1 signals).",
+          "Breadth-of-signals pattern: repository covers backend, frontend, tests, migrations, and CI — consistent with intentional signal diversity for testing."
+        ]
+      },
+      {
+        "kind": "service",
+        "score": 0.75,
+        "reasoning": [
+          "Service/API boundary files detected.",
+          "Backend framework dependency present."
+        ],
+        "rejectionNote": "Lower confidence (score 0.75 vs winner 1.00)."
+      },
+      {
+        "kind": "library",
+        "score": 0.25,
+        "reasoning": [
+          "Package exports configured (main/module fields)."
+        ],
+        "rejectionNote": "Lower confidence (score 0.25 vs winner 1.00)."
+      }
+    ],
+    "runtimeShape": "backend service with data/migration layer with test harness",
+    "whyThisRepoLikelyExists": "The repository exists to exercise realistic repository signals for tooling, testing, or onboarding rather than to ship a standalone runtime surface.",
+    "changeImpactMap": [
+      {
+        "area": "Core Runtime (src/, lib/, app/)",
+        "riskLevel": "high",
+        "affectedComponents": [
+          "All downstream consumers",
+          "API surface",
+          "Tests"
+        ],
+        "relevantTests": [
+          "tests"
+        ],
+        "validationCommands": [
+          "npm test",
+          "npx vitest run"
+        ],
+        "mitigation": "Run full test suite. Keep changes scoped. Verify imports and exports.",
+        "maintainerReviewAdvised": true
+      },
+      {
+        "area": "Routes / API / Server",
+        "riskLevel": "high",
+        "affectedComponents": [
+          "Request handling",
+          "Response contracts",
+          "Middleware",
+          "Client consumers"
+        ],
+        "relevantTests": [],
+        "validationCommands": [
+          "npm test",
+          "npx vitest run"
+        ],
+        "mitigation": "Verify endpoint contracts. Check request/response shapes. Test error paths.",
+        "maintainerReviewAdvised": true
+      },
+      {
+        "area": "Migrations / Database Schema",
+        "riskLevel": "high",
+        "affectedComponents": [
+          "Data model",
+          "All queries",
+          "ORM models",
+          "Seed data"
+        ],
+        "relevantTests": [],
+        "validationCommands": [
+          "Run migration in staging first"
+        ],
+        "mitigation": "Never edit existing migrations. Create new migrations only. Test rollback path.",
+        "maintainerReviewAdvised": true
+      },
+      {
+        "area": "CI / Workflow Configuration",
+        "riskLevel": "medium",
+        "affectedComponents": [
+          "Build pipeline",
+          "Test automation",
+          "Deploy triggers"
+        ],
+        "relevantTests": [],
+        "validationCommands": [],
+        "mitigation": "Verify workflow syntax. Test in a branch before merging. Check trigger conditions.",
+        "maintainerReviewAdvised": true
+      },
+      {
+        "area": "Configuration Files",
+        "riskLevel": "medium",
+        "affectedComponents": [
+          "Build output",
+          "Linting rules",
+          "Development environment"
+        ],
+        "relevantTests": [],
+        "validationCommands": [
+          "npm run lint",
+          "npm run format"
+        ],
+        "mitigation": "Validate config syntax. Run build after changes. Check for downstream effects.",
+        "maintainerReviewAdvised": false
+      }
+    ],
+    "agentEditStrategies": [
+      {
+        "taskType": "Documentation-only edits",
+        "guidance": [
+          "Verify Markdown rendering and link validity.",
+          "Preserve existing heading hierarchy.",
+          "Do not alter code examples without verifying they still run.",
+          "Keep tone consistent with existing documentation."
+        ],
+        "readFirst": [
+          "README.md",
+          "CONTRIBUTING.md"
+        ],
+        "validationCommands": [
+          "npm run lint"
+        ],
+        "escalationTriggers": [
+          "Changing documented API contracts",
+          "Removing sections other contributors reference"
+        ]
+      },
+      {
+        "taskType": "Core source changes",
+        "guidance": [
+          "Read existing module before modifying.",
+          "Keep changes scoped to the requested behavior.",
+          "Run full test suite before considering done.",
+          "Avoid changing public API signatures without maintainer confirmation.",
+          "Prefer extending over modifying when adding functionality."
+        ],
+        "readFirst": [
+          "src/index.ts"
+        ],
+        "validationCommands": [
+          "npm test",
+          "npx vitest run",
+          "npm run lint"
+        ],
+        "escalationTriggers": [
+          "Public API changes",
+          "Breaking changes",
+          "Cross-module refactors"
+        ]
+      },
+      {
+        "taskType": "Route or server changes",
+        "guidance": [
+          "Verify request/response contracts are preserved.",
+          "Check middleware chain effects.",
+          "Test error handling paths.",
+          "Do not change authentication/authorization logic without explicit approval."
+        ],
+        "readFirst": [
+          "src/server.ts"
+        ],
+        "validationCommands": [
+          "npm test",
+          "npx vitest run"
+        ],
+        "escalationTriggers": [
+          "Auth changes",
+          "New endpoints affecting public API",
+          "Middleware reordering"
+        ]
+      },
+      {
+        "taskType": "Migration or schema changes",
+        "guidance": [
+          "Never modify existing migration files.",
+          "Always create new migration files.",
+          "Test both up and down migrations.",
+          "Verify no data loss in migration path.",
+          "Coordinate with maintainer on deployment timing."
+        ],
+        "readFirst": [
+          "migrations/001_init.sql"
+        ],
+        "validationCommands": [
+          "Run migration in test environment"
+        ],
+        "escalationTriggers": [
+          "Any destructive schema change",
+          "Column removals",
+          "Table drops"
+        ]
+      },
+      {
+        "taskType": "Fixture or example repository edits",
+        "guidance": [
+          "Preserve signal diversity — fixtures exist to exercise tooling across many patterns.",
+          "Do not \"clean up\" intentionally messy areas if they provide analysis coverage.",
+          "Verify that changes do not reduce the range of repository signals.",
+          "Maintain realistic project structure conventions."
+        ],
+        "readFirst": [
+          "README.md"
+        ],
+        "validationCommands": [
+          "npm test",
+          "npx vitest run"
+        ],
+        "escalationTriggers": [
+          "Removing files that provide unique signals",
+          "Simplifying structure"
+        ]
+      },
+      {
+        "taskType": "CI / workflow changes",
+        "guidance": [
+          "Validate workflow syntax before committing.",
+          "Test changes in a feature branch first.",
+          "Be cautious with trigger condition changes — they affect when builds run.",
+          "Do not modify deployment steps without maintainer confirmation."
+        ],
+        "readFirst": [
+          ".github/workflows/ci.yml"
+        ],
+        "validationCommands": [],
+        "escalationTriggers": [
+          "Deploy step changes",
+          "Secret reference changes",
+          "Trigger condition changes"
+        ]
+      }
+    ],
+    "riskAreas": [
+      {
+        "area": "migrations",
+        "whyRisky": "Database migrations can be destructive and order-dependent",
+        "confidence": "high",
+        "sourceMode": "static",
+        "evidence": [
+          {
+            "path": "migrations",
+            "source": "derived-signal"
+          }
+        ]
+      },
+      {
+        "area": ".github/workflows",
+        "whyRisky": "CI/CD changes affect the build pipeline for all contributors",
+        "confidence": "high",
+        "sourceMode": "static",
+        "evidence": [
+          {
+            "path": ".github/workflows",
+            "source": "inventory-metadata"
+          }
+        ]
+      },
+      {
+        "area": "Core Runtime (src/, lib/, app/)",
+        "whyRisky": "high risk changes can affect All downstream consumers, API surface, Tests. Run full test suite. Keep changes scoped. Verify imports and exports.",
+        "confidence": "high",
+        "sourceMode": "static",
+        "evidence": [
+          {
+            "path": "tests",
+            "source": "derived-signal"
+          },
+          {
+            "path": "src/server.ts",
+            "source": "direct-file-read"
+          },
+          {
+            "path": "src/index.ts",
+            "source": "direct-file-read"
+          }
+        ]
+      },
+      {
+        "area": "Routes / API / Server",
+        "whyRisky": "high risk changes can affect Request handling, Response contracts, Middleware, Client consumers. Verify endpoint contracts. Check request/response shapes. Test error paths.",
+        "confidence": "high",
+        "sourceMode": "static",
+        "evidence": [
+          {
+            "path": "src/server.ts",
+            "source": "direct-file-read"
+          },
+          {
+            "path": "src/index.ts",
+            "source": "direct-file-read"
+          }
+        ]
+      },
+      {
+        "area": "Migrations / Database Schema",
+        "whyRisky": "high risk changes can affect Data model, All queries, ORM models, Seed data. Never edit existing migrations. Create new migrations only. Test rollback path.",
+        "confidence": "high",
+        "sourceMode": "static",
+        "evidence": [
+          {
+            "path": "src/server.ts",
+            "source": "direct-file-read"
+          },
+          {
+            "path": "src/index.ts",
+            "source": "direct-file-read"
+          }
+        ]
+      },
+      {
+        "area": "CI / Workflow Configuration",
+        "whyRisky": "medium risk changes can affect Build pipeline, Test automation, Deploy triggers. Verify workflow syntax. Test in a branch before merging. Check trigger conditions.",
+        "confidence": "medium",
+        "sourceMode": "static",
+        "evidence": [
+          {
+            "path": "src/server.ts",
+            "source": "direct-file-read"
+          },
+          {
+            "path": "src/index.ts",
+            "source": "direct-file-read"
+          }
+        ]
+      },
+      {
+        "area": "Configuration Files",
+        "whyRisky": "medium risk changes can affect Build output, Linting rules, Development environment. Validate config syntax. Run build after changes. Check for downstream effects.",
+        "confidence": "medium",
+        "sourceMode": "static",
+        "evidence": [
+          {
+            "path": "src/server.ts",
+            "source": "direct-file-read"
+          },
+          {
+            "path": "src/index.ts",
+            "source": "direct-file-read"
+          }
+        ]
+      }
+    ],
+    "contradictions": [],
+    "structuredContradictions": [],
+    "maintainerConfirmations": [],
+    "categorizedNotes": [
+      {
+        "category": "review-checkpoint",
+        "statement": "Is the repository kind classification \"test-harness\" correct?",
+        "confidence": "high",
+        "evidence": [
+          "Fixture/example keywords found in repo metadata.",
+          "Testing/validation intent language detected.",
+          "Strong explicit fixture/test-target identity language (1 signals).",
+          "Breadth-of-signals pattern: repository covers backend, frontend, tests, migrations, and CI — consistent with intentional signal diversity for testing."
+        ],
+        "blocking": false
+      }
+    ],
+    "reviewNotes": [
+      "Is the repository kind classification \"test-harness\" correct?",
+      "Are the identified risk areas complete, or are there additional high-risk paths?",
+      "Are the CI trigger interpretations correct?"
+    ],
+    "maintainerReviewQuestions": [
+      "Is the repository kind classification \"test-harness\" correct?",
+      "Are the identified risk areas complete, or are there additional high-risk paths?",
+      "Are the CI trigger interpretations correct?"
+    ],
+    "codebaseExplanation": "Control flow appears to start from `src/server.ts` and `src/index.ts`, then fan out into Core Runtime and Service or API Boundary. Supporting layers include Data and Migration Layer (schema, migration, or persistence paths that can carry higher change risk) and Verification Harness (automated tests and fixtures validating behavior and guardrails). Operationally, the repository includes migration-sensitive paths that should be edited conservatively, CI validation gates tied to contributor workflow, and explicit contributor guidance. The codebase shape suggests it is intentionally broad in repository signals (code, tests, docs, CI, risky paths) to evaluate tooling behavior. Peripheral but relevant areas include CI and Collaboration Signals.",
+    "majorFunctionalAreas": [
+      "Core Runtime",
+      "Service or API Boundary",
+      "Data and Migration Layer",
+      "Verification Harness"
+    ],
+    "likelyEntrypoints": [
+      "src/server.ts",
+      "src/index.ts"
+    ],
+    "centralModules": [
+      "src/server.ts",
+      "src/index.ts"
+    ],
+    "importantSupportingModules": [
+      "vitest.config.ts",
+      "eslint.config.js",
+      "tests/index.test.ts",
+      "tsconfig.json",
+      "src/utils/helpers.ts"
+    ],
+    "architecturalConfidence": "high",
+    "evidence": [
+      "package.json description",
+      "README.md",
+      "package.json",
+      "CONTRIBUTING.md",
+      ".github/workflows/ci.yml",
+      "src/index.ts",
+      "src/server.ts",
+      "src/utils/helpers.ts",
+      "migrations/001_init.sql",
+      "tests/index.test.ts",
+      "CODEOWNERS"
+    ],
+    "evidenceReferences": [
+      {
+        "path": "package.json description",
+        "source": "derived-signal"
+      },
+      {
+        "path": "README.md",
+        "source": "direct-file-read"
+      },
+      {
+        "path": "package.json",
+        "source": "direct-file-read"
+      },
+      {
+        "path": "CONTRIBUTING.md",
+        "source": "direct-file-read"
+      },
+      {
+        "path": ".github/workflows/ci.yml",
+        "source": "direct-file-read"
+      },
+      {
+        "path": "src/index.ts",
+        "source": "direct-file-read"
+      },
+      {
+        "path": "src/server.ts",
+        "source": "direct-file-read"
+      },
+      {
+        "path": "src/utils/helpers.ts",
+        "source": "direct-file-read"
+      },
+      {
+        "path": "migrations/001_init.sql",
+        "source": "direct-file-read"
+      },
+      {
+        "path": "tests/index.test.ts",
+        "source": "direct-file-read"
+      },
+      {
+        "path": "CODEOWNERS",
+        "source": "direct-file-read"
+      }
+    ],
+    "evidenceByConclusion": [
+      {
+        "conclusionId": "repository-purpose",
+        "summary": "This repository appears to be a test-harness fixture primarily in TypeScript whose primary value is exercising repository-analysis behavior across realistic project signals rather than delivering a standalone product. Key codebase areas include Core Runtime, Service or API Boundary, and Data and Migration Layer. Runtime entrypoint signals center on `src/server.ts` and `src/index.ts`. Even when metadata references analysis tooling, this scanned repository appears to be the target fixture, not the analyzer implementation itself.",
+        "confidence": "high",
+        "sourceMode": "static",
+        "evidence": [
+          {
+            "path": "package.json description",
+            "source": "derived-signal"
+          },
+          {
+            "path": "README.md",
+            "source": "direct-file-read"
+          },
+          {
+            "path": "package.json",
+            "source": "direct-file-read"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "source": "direct-file-read"
+          },
+          {
+            "path": ".github/workflows/ci.yml",
+            "source": "direct-file-read"
+          },
+          {
+            "path": "src/index.ts",
+            "source": "direct-file-read"
+          },
+          {
+            "path": "src/server.ts",
+            "source": "direct-file-read"
+          },
+          {
+            "path": "src/utils/helpers.ts",
+            "source": "direct-file-read"
+          },
+          {
+            "path": "migrations/001_init.sql",
+            "source": "direct-file-read"
+          },
+          {
+            "path": "tests/index.test.ts",
+            "source": "direct-file-read"
+          },
+          {
+            "path": "CODEOWNERS",
+            "source": "direct-file-read"
+          }
+        ],
+        "uncertainty": []
+      },
+      {
+        "conclusionId": "repository-kind",
+        "summary": "test-harness: Test-target repository designed to validate tooling against realistic repository signals.",
+        "confidence": "high",
+        "sourceMode": "static",
+        "evidence": [
+          {
+            "path": "package.json description",
+            "source": "derived-signal"
+          },
+          {
+            "path": "README.md",
+            "source": "direct-file-read"
+          },
+          {
+            "path": "package.json",
+            "source": "direct-file-read"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "source": "direct-file-read"
+          },
+          {
+            "path": ".github/workflows/ci.yml",
+            "source": "direct-file-read"
+          },
+          {
+            "path": "src/index.ts",
+            "source": "direct-file-read"
+          }
+        ],
+        "uncertainty": []
+      },
+      {
+        "conclusionId": "why-this-repo-exists",
+        "summary": "The repository exists to exercise realistic repository signals for tooling, testing, or onboarding rather than to ship a standalone runtime surface.",
+        "confidence": "high",
+        "sourceMode": "static",
+        "evidence": [
+          {
+            "path": "package.json description",
+            "source": "derived-signal"
+          },
+          {
+            "path": "README.md",
+            "source": "direct-file-read"
+          },
+          {
+            "path": "package.json",
+            "source": "direct-file-read"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "source": "direct-file-read"
+          },
+          {
+            "path": ".github/workflows/ci.yml",
+            "source": "direct-file-read"
+          },
+          {
+            "path": "src/index.ts",
+            "source": "direct-file-read"
+          }
+        ],
+        "uncertainty": []
+      },
+      {
+        "conclusionId": "codebase-explanation",
+        "summary": "Control flow appears to start from `src/server.ts` and `src/index.ts`, then fan out into Core Runtime and Service or API Boundary. Supporting layers include Data and Migration Layer (schema, migration, or persistence paths that can carry higher change risk) and Verification Harness (automated tests and fixtures validating behavior and guardrails). Operationally, the repository includes migration-sensitive paths that should be edited conservatively, CI validation gates tied to contributor workflow, and explicit contributor guidance. The codebase shape suggests it is intentionally broad in repository signals (code, tests, docs, CI, risky paths) to evaluate tooling behavior. Peripheral but relevant areas include CI and Collaboration Signals.",
+        "confidence": "high",
+        "sourceMode": "static",
+        "evidence": [
+          {
+            "path": "src/server.ts",
+            "source": "direct-file-read"
+          },
+          {
+            "path": "src/index.ts",
+            "source": "direct-file-read"
+          },
+          {
+            "path": "package.json description",
+            "source": "derived-signal"
+          },
+          {
+            "path": "README.md",
+            "source": "direct-file-read"
+          },
+          {
+            "path": "package.json",
+            "source": "direct-file-read"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "source": "direct-file-read"
+          }
+        ],
+        "uncertainty": []
+      },
+      {
+        "conclusionId": "edit-risk-workflow",
+        "summary": "migrations: Database migrations can be destructive and order-dependent .github/workflows: CI/CD changes affect the build pipeline for all contributors Core Runtime (src/, lib/, app/): high risk changes can affect All downstream consumers, API surface, Tests. Run full test suite. Keep changes scoped. Verify imports and exports. Routes / API / Server: high risk changes can affect Request handling, Response contracts, Middleware, Client consumers. Verify endpoint contracts. Check request/response shapes. Test error paths.",
+        "confidence": "high",
+        "sourceMode": "static",
+        "evidence": [
+          {
+            "path": "migrations",
+            "source": "derived-signal"
+          },
+          {
+            "path": ".github/workflows",
+            "source": "inventory-metadata"
+          },
+          {
+            "path": "tests",
+            "source": "derived-signal"
+          },
+          {
+            "path": "src/server.ts",
+            "source": "direct-file-read"
+          },
+          {
+            "path": "src/index.ts",
+            "source": "direct-file-read"
+          }
+        ],
+        "uncertainty": []
+      }
+    ],
+    "uncertaintyNotes": [],
+    "observedSignals": [
+      "Description states: \"A sample Node.js project for testing RepoPilot analysis\".",
+      "README opening description: \"A sample project used for testing RepoPilot repository analysis.\".",
+      "Manifest main entry: \"dist/index.js\".",
+      "Manifest scripts include: build, test, lint, typecheck.",
+      "Primary language is TypeScript (71% of scanned files).",
+      "Test framework evidence: vitest.",
+      "Lint/format tools detected: ESLint, Prettier.",
+      "Build system signals: npm scripts.",
+      "Contributor guidance file detected.",
+      "CI workflow configuration detected."
+    ],
+    "synthesizedSignals": [
+      "Fixture/example keywords found in repo metadata.",
+      "Testing/validation intent language detected.",
+      "Strong explicit fixture/test-target identity language (1 signals).",
+      "Breadth-of-signals pattern: repository covers backend, frontend, tests, migrations, and CI — consistent with intentional signal diversity for testing.",
+      "Runtime shape detected as backend service with data/migration layer with test harness, but repository kind is classified as test-harness."
+    ],
+    "functionalAreas": [
+      {
+        "name": "Core Runtime",
+        "role": "Primary application or library logic implemented under source directories.",
+        "evidence": [
+          "src/index.ts",
+          "src/server.ts",
+          "src/utils/helpers.ts"
+        ],
+        "centrality": "central",
+        "confidence": "high"
+      },
+      {
+        "name": "Service or API Boundary",
+        "role": "HTTP/server-facing surface where requests are accepted or routed.",
+        "evidence": [
+          "src/server.ts"
+        ],
+        "centrality": "central",
+        "confidence": "medium"
+      },
+      {
+        "name": "Data and Migration Layer",
+        "role": "Schema, migration, or persistence paths that can carry higher change risk.",
+        "evidence": [
+          "migrations/001_init.sql"
+        ],
+        "centrality": "supporting",
+        "confidence": "medium"
+      },
+      {
+        "name": "Verification Harness",
+        "role": "Automated tests and fixtures validating behavior and guardrails.",
+        "evidence": [
+          "tests/index.test.ts"
+        ],
+        "centrality": "supporting",
+        "confidence": "medium"
+      },
+      {
+        "name": "CI and Collaboration Signals",
+        "role": "Contributor workflow and CI configuration affecting review and merge confidence.",
+        "evidence": [
+          ".github/workflows/ci.yml",
+          "CODEOWNERS",
+          "CONTRIBUTING.md"
+        ],
+        "centrality": "peripheral",
+        "confidence": "high"
+      }
+    ],
+    "synthesisSource": "static",
+    "sectionConfidence": {
+      "repositoryIdentity": "high",
+      "codebaseStructure": "high",
+      "editRiskWorkflow": "high",
+      "review": "high",
+      "finalSynthesis": "high"
+    },
+    "sectionSourceModes": {
+      "repositoryIdentity": "static",
+      "codebaseStructure": "static",
+      "editRiskWorkflow": "static",
+      "review": "static",
+      "finalSynthesis": "static"
+    },
+    "fileCoverageSummary": {
+      "repositoryScale": "small",
+      "filesInventoried": 19,
+      "meaningfulFiles": 14,
+      "totalMeaningfulLines": 94,
+      "filesSelectedForDeepReading": 14,
+      "filesFullyRead": 14,
+      "filesPartiallyRead": 0,
+      "filesSummarized": 0,
+      "filesExcluded": 5,
+      "filesDeliveredToAI": 0,
+      "chunksPrepared": 14,
+      "chunksDeliveredToAI": 0,
+      "fullReadFeasible": true,
+      "strategySummary": "Repository classified as small; full reading is feasible, so all meaningful text files are selected for direct analysis (14 files, 14 chunk slices).",
+      "excluded": [
+        {
+          "path": ".prettierrc",
+          "reason": "File was inventoried but not selected for deep semantic reading."
+        },
+        {
+          "path": "CLAUDE.md",
+          "reason": "Generated or build artifact; excluded from semantic analysis."
+        },
+        {
+          "path": "REPO-BRIEF.md",
+          "reason": "Generated or build artifact; excluded from semantic analysis."
+        },
+        {
+          "path": "report.json",
+          "reason": "Generated or build artifact; excluded from semantic analysis."
+        },
+        {
+          "path": "report.md",
+          "reason": "Generated or build artifact; excluded from semantic analysis."
+        }
+      ],
+      "uncoveredHighImportanceFiles": []
+    },
+    "filesActuallyRead": [
+      {
+        "path": ".github/workflows/ci.yml",
+        "readMode": "full",
+        "deliveredToAI": false,
+        "deliveredAs": "not-delivered",
+        "passes": [
+          "repository-identity",
+          "edit-risk-workflow",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "chunkIds": [
+          ".github/workflows/ci.yml#chunk-1"
+        ],
+        "reason": "Workflow file selected to ground validation and release assumptions."
+      },
+      {
+        "path": ".prettierrc",
+        "readMode": "skip",
+        "deliveredToAI": false,
+        "deliveredAs": "not-delivered",
+        "passes": [],
+        "chunkIds": [],
+        "reason": "File was inventoried but not selected for deep semantic reading."
+      },
+      {
+        "path": "CLAUDE.md",
+        "readMode": "skip",
+        "deliveredToAI": false,
+        "deliveredAs": "not-delivered",
+        "passes": [],
+        "chunkIds": [],
+        "reason": "Generated or build artifact; excluded from semantic analysis."
+      },
+      {
+        "path": "CODEOWNERS",
+        "readMode": "full",
+        "deliveredToAI": false,
+        "deliveredAs": "not-delivered",
+        "passes": [
+          "repository-identity",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "chunkIds": [
+          "CODEOWNERS#chunk-1"
+        ],
+        "reason": "Contributor workflow file selected to ground maintainer and PR expectations."
+      },
+      {
+        "path": "CONTRIBUTING.md",
+        "readMode": "full",
+        "deliveredToAI": false,
+        "deliveredAs": "not-delivered",
+        "passes": [
+          "repository-identity",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "chunkIds": [
+          "CONTRIBUTING.md#chunk-1"
+        ],
+        "reason": "Contributor workflow file selected to ground maintainer and PR expectations."
+      },
+      {
+        "path": "LICENSE",
+        "readMode": "full",
+        "deliveredToAI": false,
+        "deliveredAs": "not-delivered",
+        "passes": [
+          "repository-identity",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "chunkIds": [
+          "LICENSE#chunk-1"
+        ],
+        "reason": "Documentation anchor selected to explain stated repository purpose or workflow."
+      },
+      {
+        "path": "README.md",
+        "readMode": "full",
+        "deliveredToAI": false,
+        "deliveredAs": "not-delivered",
+        "passes": [
+          "repository-identity",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "chunkIds": [
+          "README.md#chunk-1"
+        ],
+        "reason": "Documentation anchor selected to explain stated repository purpose or workflow."
+      },
+      {
+        "path": "REPO-BRIEF.md",
+        "readMode": "skip",
+        "deliveredToAI": false,
+        "deliveredAs": "not-delivered",
+        "passes": [],
+        "chunkIds": [],
+        "reason": "Generated or build artifact; excluded from semantic analysis."
+      },
+      {
+        "path": "eslint.config.js",
+        "readMode": "full",
+        "deliveredToAI": false,
+        "deliveredAs": "not-delivered",
+        "passes": [
+          "repository-identity",
+          "edit-risk-workflow",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "chunkIds": [
+          "eslint.config.js#chunk-1"
+        ],
+        "reason": "Configuration file selected because it shapes tooling, build, or runtime behavior."
+      },
+      {
+        "path": "migrations/001_init.sql",
+        "readMode": "full",
+        "deliveredToAI": false,
+        "deliveredAs": "not-delivered",
+        "passes": [
+          "edit-risk-workflow",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "chunkIds": [
+          "migrations/001_init.sql#chunk-1"
+        ],
+        "reason": "Migration or schema file selected because it carries elevated change risk."
+      },
+      {
+        "path": "package.json",
+        "readMode": "full",
+        "deliveredToAI": false,
+        "deliveredAs": "not-delivered",
+        "passes": [
+          "repository-identity",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "chunkIds": [
+          "package.json#chunk-1"
+        ],
+        "reason": "Manifest file anchors repository identity, dependencies, scripts, and release metadata."
+      },
+      {
+        "path": "report.json",
+        "readMode": "skip",
+        "deliveredToAI": false,
+        "deliveredAs": "not-delivered",
+        "passes": [],
+        "chunkIds": [],
+        "reason": "Generated or build artifact; excluded from semantic analysis."
+      },
+      {
+        "path": "report.md",
+        "readMode": "skip",
+        "deliveredToAI": false,
+        "deliveredAs": "not-delivered",
+        "passes": [],
+        "chunkIds": [],
+        "reason": "Generated or build artifact; excluded from semantic analysis."
+      },
+      {
+        "path": "src/index.ts",
+        "readMode": "full",
+        "deliveredToAI": false,
+        "deliveredAs": "not-delivered",
+        "passes": [
+          "codebase-structure",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "chunkIds": [
+          "src/index.ts#chunk-1"
+        ],
+        "reason": "Likely runtime entrypoint with high architectural leverage."
+      },
+      {
+        "path": "src/server.ts",
+        "readMode": "full",
+        "deliveredToAI": false,
+        "deliveredAs": "not-delivered",
+        "passes": [
+          "codebase-structure",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "chunkIds": [
+          "src/server.ts#chunk-1"
+        ],
+        "reason": "Likely runtime entrypoint with high architectural leverage."
+      },
+      {
+        "path": "src/utils/helpers.ts",
+        "readMode": "full",
+        "deliveredToAI": false,
+        "deliveredAs": "not-delivered",
+        "passes": [
+          "codebase-structure",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "chunkIds": [
+          "src/utils/helpers.ts#chunk-1"
+        ],
+        "reason": "Supporting utility selected because it is imported by central runtime paths."
+      },
+      {
+        "path": "tests/index.test.ts",
+        "readMode": "full",
+        "deliveredToAI": false,
+        "deliveredAs": "not-delivered",
+        "passes": [
+          "edit-risk-workflow",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "chunkIds": [
+          "tests/index.test.ts#chunk-1"
+        ],
+        "reason": "Test file selected to validate behavior, workflow assumptions, and change risk."
+      },
+      {
+        "path": "tsconfig.json",
+        "readMode": "full",
+        "deliveredToAI": false,
+        "deliveredAs": "not-delivered",
+        "passes": [
+          "repository-identity",
+          "edit-risk-workflow",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "chunkIds": [
+          "tsconfig.json#chunk-1"
+        ],
+        "reason": "Configuration file selected because it shapes tooling, build, or runtime behavior."
+      },
+      {
+        "path": "vitest.config.ts",
+        "readMode": "full",
+        "deliveredToAI": false,
+        "deliveredAs": "not-delivered",
+        "passes": [
+          "repository-identity",
+          "edit-risk-workflow",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "chunkIds": [
+          "vitest.config.ts#chunk-1"
+        ],
+        "reason": "Configuration file selected because it shapes tooling, build, or runtime behavior."
+      }
+    ],
+    "chunksActuallyRead": [
+      {
+        "id": ".github/workflows/ci.yml#chunk-1",
+        "filePath": ".github/workflows/ci.yml",
+        "startLine": 1,
+        "endLine": 12,
+        "signalScore": 14,
+        "reason": "Opening chunk; often defines file intent and exported surface.",
+        "includedInPasses": [
+          "repository-identity",
+          "edit-risk-workflow",
+          "review-contradiction",
+          "final-synthesis"
+        ]
+      },
+      {
+        "id": "CODEOWNERS#chunk-1",
+        "filePath": "CODEOWNERS",
+        "startLine": 1,
+        "endLine": 4,
+        "signalScore": 0,
+        "reason": "Opening chunk; often defines file intent and exported surface.",
+        "includedInPasses": [
+          "repository-identity",
+          "review-contradiction",
+          "final-synthesis"
+        ]
+      },
+      {
+        "id": "CONTRIBUTING.md#chunk-1",
+        "filePath": "CONTRIBUTING.md",
+        "startLine": 1,
+        "endLine": 5,
+        "signalScore": 2,
+        "reason": "Opening chunk; often defines file intent and exported surface.",
+        "includedInPasses": [
+          "repository-identity",
+          "review-contradiction",
+          "final-synthesis"
+        ]
+      },
+      {
+        "id": "LICENSE#chunk-1",
+        "filePath": "LICENSE",
+        "startLine": 1,
+        "endLine": 2,
+        "signalScore": 0,
+        "reason": "Opening chunk; often defines file intent and exported surface.",
+        "includedInPasses": [
+          "repository-identity",
+          "review-contradiction",
+          "final-synthesis"
+        ]
+      },
+      {
+        "id": "README.md#chunk-1",
+        "filePath": "README.md",
+        "startLine": 1,
+        "endLine": 8,
+        "signalScore": 2,
+        "reason": "Opening chunk; often defines file intent and exported surface.",
+        "includedInPasses": [
+          "repository-identity",
+          "review-contradiction",
+          "final-synthesis"
+        ]
+      },
+      {
+        "id": "eslint.config.js#chunk-1",
+        "filePath": "eslint.config.js",
+        "startLine": 1,
+        "endLine": 2,
+        "signalScore": 5,
+        "reason": "Opening chunk; often defines file intent and exported surface.",
+        "includedInPasses": [
+          "repository-identity",
+          "edit-risk-workflow",
+          "review-contradiction",
+          "final-synthesis"
+        ]
+      },
+      {
+        "id": "migrations/001_init.sql#chunk-1",
+        "filePath": "migrations/001_init.sql",
+        "startLine": 1,
+        "endLine": 2,
+        "signalScore": 0,
+        "reason": "Opening chunk; often defines file intent and exported surface.",
+        "includedInPasses": [
+          "edit-risk-workflow",
+          "review-contradiction",
+          "final-synthesis"
+        ]
+      },
+      {
+        "id": "package.json#chunk-1",
+        "filePath": "package.json",
+        "startLine": 1,
+        "endLine": 23,
+        "signalScore": 7,
+        "reason": "Opening chunk; often defines file intent and exported surface.",
+        "includedInPasses": [
+          "repository-identity",
+          "review-contradiction",
+          "final-synthesis"
+        ]
+      },
+      {
+        "id": "src/index.ts#chunk-1",
+        "filePath": "src/index.ts",
+        "startLine": 1,
+        "endLine": 4,
+        "signalScore": 9,
+        "reason": "Opening chunk; often defines file intent and exported surface.",
+        "includedInPasses": [
+          "codebase-structure",
+          "review-contradiction",
+          "final-synthesis"
+        ]
+      },
+      {
+        "id": "src/server.ts#chunk-1",
+        "filePath": "src/server.ts",
+        "startLine": 1,
+        "endLine": 7,
+        "signalScore": 9,
+        "reason": "Opening chunk; often defines file intent and exported surface.",
+        "includedInPasses": [
+          "codebase-structure",
+          "review-contradiction",
+          "final-synthesis"
+        ]
+      },
+      {
+        "id": "src/utils/helpers.ts#chunk-1",
+        "filePath": "src/utils/helpers.ts",
+        "startLine": 1,
+        "endLine": 4,
+        "signalScore": 9,
+        "reason": "Opening chunk; often defines file intent and exported surface.",
+        "includedInPasses": [
+          "codebase-structure",
+          "review-contradiction",
+          "final-synthesis"
+        ]
+      },
+      {
+        "id": "tests/index.test.ts#chunk-1",
+        "filePath": "tests/index.test.ts",
+        "startLine": 1,
+        "endLine": 9,
+        "signalScore": 22,
+        "reason": "Opening chunk; often defines file intent and exported surface.",
+        "includedInPasses": [
+          "edit-risk-workflow",
+          "review-contradiction",
+          "final-synthesis"
+        ]
+      },
+      {
+        "id": "tsconfig.json#chunk-1",
+        "filePath": "tsconfig.json",
+        "startLine": 1,
+        "endLine": 9,
+        "signalScore": 0,
+        "reason": "Opening chunk; often defines file intent and exported surface.",
+        "includedInPasses": [
+          "repository-identity",
+          "edit-risk-workflow",
+          "review-contradiction",
+          "final-synthesis"
+        ]
+      },
+      {
+        "id": "vitest.config.ts#chunk-1",
+        "filePath": "vitest.config.ts",
+        "startLine": 1,
+        "endLine": 3,
+        "signalScore": 10,
+        "reason": "Opening chunk; often defines file intent and exported surface.",
+        "includedInPasses": [
+          "repository-identity",
+          "edit-risk-workflow",
+          "review-contradiction",
+          "final-synthesis"
+        ]
+      }
+    ],
+    "aiKeyInsights": [],
+    "aiArchitecturalObservations": [],
+    "aiRiskAreas": [],
+    "aiUncertaintyNotes": [],
+    "aiSynthesisNotes": []
+  },
+  "hybridVerdict": null,
+  "evidencePack": {
+    "entryCount": 14,
+    "totalTokenEstimate": 619,
+    "curatedAt": "2026-03-30T17:44:25.884Z",
+    "selectionStrategy": "Repository classified as small; full reading is feasible, so all meaningful text files are selected for direct analysis (14 files, 14 chunk slices).",
+    "filesPrepared": 14,
+    "chunksPrepared": 14,
+    "repositoryScale": "small",
+    "entries": [
+      {
+        "path": "package.json",
+        "category": "manifest",
+        "reason": "Manifest file anchors repository identity, dependencies, scripts, and release metadata.",
+        "lineCount": 23,
+        "truncated": false,
+        "role": "manifest",
+        "importanceScore": 100,
+        "readMode": "full",
+        "includedInPasses": [
+          "repository-identity",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "chunkRefs": [
+          {
+            "id": "package.json#chunk-1",
+            "startLine": 1,
+            "endLine": 23
+          }
+        ]
+      },
+      {
+        "path": "src/index.ts",
+        "category": "entrypoint",
+        "reason": "Likely runtime entrypoint with high architectural leverage.",
+        "lineCount": 4,
+        "truncated": false,
+        "role": "entrypoint",
+        "importanceScore": 100,
+        "readMode": "full",
+        "includedInPasses": [
+          "codebase-structure",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "chunkRefs": [
+          {
+            "id": "src/index.ts#chunk-1",
+            "startLine": 1,
+            "endLine": 4
+          }
+        ]
+      },
+      {
+        "path": "src/server.ts",
+        "category": "entrypoint",
+        "reason": "Likely runtime entrypoint with high architectural leverage.",
+        "lineCount": 7,
+        "truncated": false,
+        "role": "entrypoint",
+        "importanceScore": 100,
+        "readMode": "full",
+        "includedInPasses": [
+          "codebase-structure",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "chunkRefs": [
+          {
+            "id": "src/server.ts#chunk-1",
+            "startLine": 1,
+            "endLine": 7
+          }
+        ]
+      },
+      {
+        "path": "README.md",
+        "category": "readme",
+        "reason": "Documentation anchor selected to explain stated repository purpose or workflow.",
+        "lineCount": 8,
+        "truncated": false,
+        "role": "docs",
+        "importanceScore": 97,
+        "readMode": "full",
+        "includedInPasses": [
+          "repository-identity",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "chunkRefs": [
+          {
+            "id": "README.md#chunk-1",
+            "startLine": 1,
+            "endLine": 8
+          }
+        ]
+      },
+      {
+        "path": "LICENSE",
+        "category": "docs",
+        "reason": "Documentation anchor selected to explain stated repository purpose or workflow.",
+        "lineCount": 2,
+        "truncated": false,
+        "role": "docs",
+        "importanceScore": 87,
+        "readMode": "full",
+        "includedInPasses": [
+          "repository-identity",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "chunkRefs": [
+          {
+            "id": "LICENSE#chunk-1",
+            "startLine": 1,
+            "endLine": 2
+          }
+        ]
+      },
+      {
+        "path": "vitest.config.ts",
+        "category": "config",
+        "reason": "Configuration file selected because it shapes tooling, build, or runtime behavior.",
+        "lineCount": 3,
+        "truncated": false,
+        "role": "configuration",
+        "importanceScore": 87,
+        "readMode": "full",
+        "includedInPasses": [
+          "repository-identity",
+          "edit-risk-workflow",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "chunkRefs": [
+          {
+            "id": "vitest.config.ts#chunk-1",
+            "startLine": 1,
+            "endLine": 3
+          }
+        ]
+      },
+      {
+        "path": "eslint.config.js",
+        "category": "config",
+        "reason": "Configuration file selected because it shapes tooling, build, or runtime behavior.",
+        "lineCount": 2,
+        "truncated": false,
+        "role": "configuration",
+        "importanceScore": 86,
+        "readMode": "full",
+        "includedInPasses": [
+          "repository-identity",
+          "edit-risk-workflow",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "chunkRefs": [
+          {
+            "id": "eslint.config.js#chunk-1",
+            "startLine": 1,
+            "endLine": 2
+          }
+        ]
+      },
+      {
+        "path": "tests/index.test.ts",
+        "category": "test",
+        "reason": "Test file selected to validate behavior, workflow assumptions, and change risk.",
+        "lineCount": 9,
+        "truncated": false,
+        "role": "tests",
+        "importanceScore": 85,
+        "readMode": "full",
+        "includedInPasses": [
+          "edit-risk-workflow",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "chunkRefs": [
+          {
+            "id": "tests/index.test.ts#chunk-1",
+            "startLine": 1,
+            "endLine": 9
+          }
+        ]
+      },
+      {
+        "path": "tsconfig.json",
+        "category": "config",
+        "reason": "Configuration file selected because it shapes tooling, build, or runtime behavior.",
+        "lineCount": 9,
+        "truncated": false,
+        "role": "configuration",
+        "importanceScore": 85,
+        "readMode": "full",
+        "includedInPasses": [
+          "repository-identity",
+          "edit-risk-workflow",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "chunkRefs": [
+          {
+            "id": "tsconfig.json#chunk-1",
+            "startLine": 1,
+            "endLine": 9
+          }
+        ]
+      },
+      {
+        "path": "migrations/001_init.sql",
+        "category": "migration",
+        "reason": "Migration or schema file selected because it carries elevated change risk.",
+        "lineCount": 2,
+        "truncated": false,
+        "role": "migrations",
+        "importanceScore": 82,
+        "readMode": "full",
+        "includedInPasses": [
+          "edit-risk-workflow",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "chunkRefs": [
+          {
+            "id": "migrations/001_init.sql#chunk-1",
+            "startLine": 1,
+            "endLine": 2
+          }
+        ]
+      },
+      {
+        "path": ".github/workflows/ci.yml",
+        "category": "ci-workflow",
+        "reason": "Workflow file selected to ground validation and release assumptions.",
+        "lineCount": 12,
+        "truncated": false,
+        "role": "ci-workflow",
+        "importanceScore": 78,
+        "readMode": "full",
+        "includedInPasses": [
+          "repository-identity",
+          "edit-risk-workflow",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "chunkRefs": [
+          {
+            "id": ".github/workflows/ci.yml#chunk-1",
+            "startLine": 1,
+            "endLine": 12
+          }
+        ]
+      },
+      {
+        "path": "src/utils/helpers.ts",
+        "category": "code-sample",
+        "reason": "Supporting utility selected because it is imported by central runtime paths.",
+        "lineCount": 4,
+        "truncated": false,
+        "role": "shared-utility",
+        "importanceScore": 69,
+        "readMode": "full",
+        "includedInPasses": [
+          "codebase-structure",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "chunkRefs": [
+          {
+            "id": "src/utils/helpers.ts#chunk-1",
+            "startLine": 1,
+            "endLine": 4
+          }
+        ]
+      },
+      {
+        "path": "CODEOWNERS",
+        "category": "docs",
+        "reason": "Contributor workflow file selected to ground maintainer and PR expectations.",
+        "lineCount": 4,
+        "truncated": false,
+        "role": "contributor-workflow",
+        "importanceScore": 65,
+        "readMode": "full",
+        "includedInPasses": [
+          "repository-identity",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "chunkRefs": [
+          {
+            "id": "CODEOWNERS#chunk-1",
+            "startLine": 1,
+            "endLine": 4
+          }
+        ]
+      },
+      {
+        "path": "CONTRIBUTING.md",
+        "category": "docs",
+        "reason": "Contributor workflow file selected to ground maintainer and PR expectations.",
+        "lineCount": 5,
+        "truncated": false,
+        "role": "contributor-workflow",
+        "importanceScore": 65,
+        "readMode": "full",
+        "includedInPasses": [
+          "repository-identity",
+          "review-contradiction",
+          "final-synthesis"
+        ],
+        "chunkRefs": [
+          {
+            "id": "CONTRIBUTING.md#chunk-1",
+            "startLine": 1,
+            "endLine": 5
+          }
+        ]
+      }
+    ]
+  },
+  "trust": {
+    "observedFacts": [
+      {
+        "statement": "Description declared as: A sample Node.js project for testing RepoPilot analysis",
+        "confidence": "high",
+        "evidence": [
+          "package.json description"
+        ]
+      },
+      {
+        "statement": "Primary language by scanned file share: TypeScript.",
+        "confidence": "high",
+        "evidence": [
+          "5 matching source files detected"
+        ]
+      },
+      {
+        "statement": "Package manager configured: npm.",
+        "confidence": "high",
+        "evidence": [
+          "package.json"
+        ]
+      },
+      {
+        "statement": "Test framework detected: vitest.",
+        "confidence": "high",
+        "evidence": [
+          "vitest.config.ts"
+        ]
+      },
+      {
+        "statement": "Linting/formatting tool detected: ESLint.",
+        "confidence": "high",
+        "evidence": [
+          "eslint.config.js"
+        ]
+      },
+      {
+        "statement": "Linting/formatting tool detected: Prettier.",
+        "confidence": "high",
+        "evidence": [
+          ".prettierrc"
+        ]
+      },
+      {
+        "statement": "CI platform configured: GitHub Actions.",
+        "confidence": "high",
+        "evidence": [
+          ".github/workflows/ci.yml"
+        ]
+      }
+    ],
+    "inferredConclusions": [
+      {
+        "statement": "Repository classified as \"test-harness\" with role \"Test-target repository designed to validate tooling against realistic repository signals.\".",
+        "confidence": "high",
+        "evidence": [
+          "Repository understanding synthesis",
+          "package.json description",
+          "README.md",
+          "package.json",
+          "CONTRIBUTING.md"
+        ]
+      },
+      {
+        "statement": "Codebase explanation synthesized with 4 major functional area(s) and 2 likely entrypoint(s).",
+        "confidence": "high",
+        "evidence": [
+          "Codebase explanation synthesis",
+          "package.json description",
+          "README.md",
+          "package.json",
+          "CONTRIBUTING.md"
+        ]
+      },
+      {
+        "statement": "Branch strategy appears to be trunk-based development.",
+        "confidence": "medium",
+        "evidence": [
+          "CONTRIBUTING.md"
+        ]
+      },
+      {
+        "statement": "CI trigger interpretation: Runs on pushes and pull requests.",
+        "confidence": "medium",
+        "evidence": [
+          ".github/workflows/ci.yml"
+        ]
+      },
+      {
+        "statement": "CI branch filters do not by themselves define the repository default branch.",
+        "confidence": "high",
+        "evidence": [
+          "CI trigger keys and git default-branch detection are separate signals"
+        ]
+      },
+      {
+        "statement": "High-risk paths likely include: \"migrations\", \".github/workflows\".",
+        "confidence": "high",
+        "evidence": [
+          "Database migrations can be destructive and order-dependent",
+          "CI/CD changes affect the build pipeline for all contributors"
+        ]
+      },
+      {
+        "statement": "Validation workflow synthesized with 4 step(s).",
+        "confidence": "medium",
+        "evidence": [
+          "Derived from detected test, lint, and build signals"
+        ]
+      },
+      {
+        "statement": "Command risk distribution: 3 read-only vs 2 mutating/stateful.",
+        "confidence": "medium",
+        "evidence": [
+          "Command classification heuristics + tool-specific defaults"
+        ]
+      }
+    ],
+    "behaviorRecommendations": [
+      {
+        "statement": "Prefer evidence from repository files and tests over assumptions.",
+        "confidence": "high",
+        "evidence": [
+          "Synthesized from workflow guidance"
+        ]
+      },
+      {
+        "statement": "Keep diffs small, reviewable, and easy to roll back.",
+        "confidence": "high",
+        "evidence": [
+          "Synthesized from workflow guidance"
+        ]
+      },
+      {
+        "statement": "Match validation scope to change scope: minimal checks for docs-only edits, full checks for code changes.",
+        "confidence": "high",
+        "evidence": [
+          "Synthesized from workflow guidance"
+        ]
+      },
+      {
+        "statement": "If intent is unclear after reading context files, stop and ask the maintainer before editing.",
+        "confidence": "high",
+        "evidence": [
+          "Synthesized from workflow guidance"
+        ]
+      },
+      {
+        "statement": "Avoid broad refactors unless explicitly requested by the task.",
+        "confidence": "high",
+        "evidence": [
+          "Synthesized from workflow guidance"
+        ]
+      },
+      {
+        "statement": "Run required validation commands before considering a change review-ready.",
+        "confidence": "high",
+        "evidence": [
+          "Validation workflow synthesis"
+        ]
+      }
+    ],
+    "maintainerConfirmations": [
+      {
+        "statement": "Default branch: Could not determine the default branch. What branch should PRs target?",
+        "confidence": "low",
+        "evidence": [
+          "No direct signal found during scan"
+        ]
+      }
+    ],
+    "aiUncertaintyNotes": [],
+    "reviewNotes": [
+      {
+        "statement": "Release process: No release process detected. How are new versions published?",
+        "confidence": "low",
+        "evidence": [
+          "No direct signal found during scan"
+        ]
+      },
+      {
+        "statement": "Is the repository kind classification \"test-harness\" correct?",
+        "confidence": "low",
+        "evidence": [
+          "Repository understanding review prompts"
+        ]
+      },
+      {
+        "statement": "Are the identified risk areas complete, or are there additional high-risk paths?",
+        "confidence": "low",
+        "evidence": [
+          "Repository understanding review prompts"
+        ]
+      },
+      {
+        "statement": "Are the CI trigger interpretations correct?",
+        "confidence": "low",
+        "evidence": [
+          "Repository understanding review prompts"
+        ]
+      }
+    ],
+    "contradictions": []
+  },
+  "summary": {
+    "repositoryPurpose": "This repository appears to be a test-harness fixture primarily in TypeScript whose primary value is exercising repository-analysis behavior across realistic project signals rather than delivering a standalone product. Key codebase areas include Core Runtime, Service or API Boundary, and Data and Migration Layer. Runtime entrypoint signals center on `src/server.ts` and `src/index.ts`. Even when metadata references analysis tooling, this scanned repository appears to be the target fixture, not the analyzer implementation itself.",
+    "repositoryRole": "Test-target repository designed to validate tooling against realistic repository signals.",
+    "repositoryKind": "test-harness",
+    "architecturalConfidence": "high",
+    "synthesisSource": "static"
+  },
+  "repositoryPurpose": "This repository appears to be a test-harness fixture primarily in TypeScript whose primary value is exercising repository-analysis behavior across realistic project signals rather than delivering a standalone product. Key codebase areas include Core Runtime, Service or API Boundary, and Data and Migration Layer. Runtime entrypoint signals center on `src/server.ts` and `src/index.ts`. Even when metadata references analysis tooling, this scanned repository appears to be the target fixture, not the analyzer implementation itself.",
+  "repositoryRole": "Test-target repository designed to validate tooling against realistic repository signals.",
+  "repositoryKind": "test-harness",
+  "whyThisRepoLikelyExists": "The repository exists to exercise realistic repository signals for tooling, testing, or onboarding rather than to ship a standalone runtime surface.",
+  "runtimeShape": "backend service with data/migration layer with test harness",
+  "repositoryKindCandidates": [
+    {
+      "kind": "test-harness",
+      "score": 1,
+      "reasoning": [
+        "Fixture/example keywords found in repo metadata.",
+        "Testing/validation intent language detected.",
+        "Strong explicit fixture/test-target identity language (1 signals).",
+        "Breadth-of-signals pattern: repository covers backend, frontend, tests, migrations, and CI — consistent with intentional signal diversity for testing."
+      ]
+    },
+    {
+      "kind": "service",
+      "score": 0.75,
+      "reasoning": [
+        "Service/API boundary files detected.",
+        "Backend framework dependency present."
+      ],
+      "rejectionNote": "Lower confidence (score 0.75 vs winner 1.00)."
+    },
+    {
+      "kind": "library",
+      "score": 0.25,
+      "reasoning": [
+        "Package exports configured (main/module fields)."
+      ],
+      "rejectionNote": "Lower confidence (score 0.25 vs winner 1.00)."
+    }
+  ],
+  "changeImpactMap": [
+    {
+      "area": "Core Runtime (src/, lib/, app/)",
+      "riskLevel": "high",
+      "affectedComponents": [
+        "All downstream consumers",
+        "API surface",
+        "Tests"
+      ],
+      "relevantTests": [
+        "tests"
+      ],
+      "validationCommands": [
+        "npm test",
+        "npx vitest run"
+      ],
+      "mitigation": "Run full test suite. Keep changes scoped. Verify imports and exports.",
+      "maintainerReviewAdvised": true
+    },
+    {
+      "area": "Routes / API / Server",
+      "riskLevel": "high",
+      "affectedComponents": [
+        "Request handling",
+        "Response contracts",
+        "Middleware",
+        "Client consumers"
+      ],
+      "relevantTests": [],
+      "validationCommands": [
+        "npm test",
+        "npx vitest run"
+      ],
+      "mitigation": "Verify endpoint contracts. Check request/response shapes. Test error paths.",
+      "maintainerReviewAdvised": true
+    },
+    {
+      "area": "Migrations / Database Schema",
+      "riskLevel": "high",
+      "affectedComponents": [
+        "Data model",
+        "All queries",
+        "ORM models",
+        "Seed data"
+      ],
+      "relevantTests": [],
+      "validationCommands": [
+        "Run migration in staging first"
+      ],
+      "mitigation": "Never edit existing migrations. Create new migrations only. Test rollback path.",
+      "maintainerReviewAdvised": true
+    },
+    {
+      "area": "CI / Workflow Configuration",
+      "riskLevel": "medium",
+      "affectedComponents": [
+        "Build pipeline",
+        "Test automation",
+        "Deploy triggers"
+      ],
+      "relevantTests": [],
+      "validationCommands": [],
+      "mitigation": "Verify workflow syntax. Test in a branch before merging. Check trigger conditions.",
+      "maintainerReviewAdvised": true
+    },
+    {
+      "area": "Configuration Files",
+      "riskLevel": "medium",
+      "affectedComponents": [
+        "Build output",
+        "Linting rules",
+        "Development environment"
+      ],
+      "relevantTests": [],
+      "validationCommands": [
+        "npm run lint",
+        "npm run format"
+      ],
+      "mitigation": "Validate config syntax. Run build after changes. Check for downstream effects.",
+      "maintainerReviewAdvised": false
+    }
+  ],
+  "agentEditStrategies": [
+    {
+      "taskType": "Documentation-only edits",
+      "guidance": [
+        "Verify Markdown rendering and link validity.",
+        "Preserve existing heading hierarchy.",
+        "Do not alter code examples without verifying they still run.",
+        "Keep tone consistent with existing documentation."
+      ],
+      "readFirst": [
+        "README.md",
+        "CONTRIBUTING.md"
+      ],
+      "validationCommands": [
+        "npm run lint"
+      ],
+      "escalationTriggers": [
+        "Changing documented API contracts",
+        "Removing sections other contributors reference"
+      ]
+    },
+    {
+      "taskType": "Core source changes",
+      "guidance": [
+        "Read existing module before modifying.",
+        "Keep changes scoped to the requested behavior.",
+        "Run full test suite before considering done.",
+        "Avoid changing public API signatures without maintainer confirmation.",
+        "Prefer extending over modifying when adding functionality."
+      ],
+      "readFirst": [
+        "src/index.ts"
+      ],
+      "validationCommands": [
+        "npm test",
+        "npx vitest run",
+        "npm run lint"
+      ],
+      "escalationTriggers": [
+        "Public API changes",
+        "Breaking changes",
+        "Cross-module refactors"
+      ]
+    },
+    {
+      "taskType": "Route or server changes",
+      "guidance": [
+        "Verify request/response contracts are preserved.",
+        "Check middleware chain effects.",
+        "Test error handling paths.",
+        "Do not change authentication/authorization logic without explicit approval."
+      ],
+      "readFirst": [
+        "src/server.ts"
+      ],
+      "validationCommands": [
+        "npm test",
+        "npx vitest run"
+      ],
+      "escalationTriggers": [
+        "Auth changes",
+        "New endpoints affecting public API",
+        "Middleware reordering"
+      ]
+    },
+    {
+      "taskType": "Migration or schema changes",
+      "guidance": [
+        "Never modify existing migration files.",
+        "Always create new migration files.",
+        "Test both up and down migrations.",
+        "Verify no data loss in migration path.",
+        "Coordinate with maintainer on deployment timing."
+      ],
+      "readFirst": [
+        "migrations/001_init.sql"
+      ],
+      "validationCommands": [
+        "Run migration in test environment"
+      ],
+      "escalationTriggers": [
+        "Any destructive schema change",
+        "Column removals",
+        "Table drops"
+      ]
+    },
+    {
+      "taskType": "Fixture or example repository edits",
+      "guidance": [
+        "Preserve signal diversity — fixtures exist to exercise tooling across many patterns.",
+        "Do not \"clean up\" intentionally messy areas if they provide analysis coverage.",
+        "Verify that changes do not reduce the range of repository signals.",
+        "Maintain realistic project structure conventions."
+      ],
+      "readFirst": [
+        "README.md"
+      ],
+      "validationCommands": [
+        "npm test",
+        "npx vitest run"
+      ],
+      "escalationTriggers": [
+        "Removing files that provide unique signals",
+        "Simplifying structure"
+      ]
+    },
+    {
+      "taskType": "CI / workflow changes",
+      "guidance": [
+        "Validate workflow syntax before committing.",
+        "Test changes in a feature branch first.",
+        "Be cautious with trigger condition changes — they affect when builds run.",
+        "Do not modify deployment steps without maintainer confirmation."
+      ],
+      "readFirst": [
+        ".github/workflows/ci.yml"
+      ],
+      "validationCommands": [],
+      "escalationTriggers": [
+        "Deploy step changes",
+        "Secret reference changes",
+        "Trigger condition changes"
+      ]
+    }
+  ],
+  "riskAreas": [
+    {
+      "area": "migrations",
+      "whyRisky": "Database migrations can be destructive and order-dependent",
+      "confidence": "high",
+      "sourceMode": "static",
+      "evidence": [
+        {
+          "path": "migrations",
+          "source": "derived-signal"
+        }
+      ]
+    },
+    {
+      "area": ".github/workflows",
+      "whyRisky": "CI/CD changes affect the build pipeline for all contributors",
+      "confidence": "high",
+      "sourceMode": "static",
+      "evidence": [
+        {
+          "path": ".github/workflows",
+          "source": "inventory-metadata"
+        }
+      ]
+    },
+    {
+      "area": "Core Runtime (src/, lib/, app/)",
+      "whyRisky": "high risk changes can affect All downstream consumers, API surface, Tests. Run full test suite. Keep changes scoped. Verify imports and exports.",
+      "confidence": "high",
+      "sourceMode": "static",
+      "evidence": [
+        {
+          "path": "tests",
+          "source": "derived-signal"
+        },
+        {
+          "path": "src/server.ts",
+          "source": "direct-file-read"
+        },
+        {
+          "path": "src/index.ts",
+          "source": "direct-file-read"
+        }
+      ]
+    },
+    {
+      "area": "Routes / API / Server",
+      "whyRisky": "high risk changes can affect Request handling, Response contracts, Middleware, Client consumers. Verify endpoint contracts. Check request/response shapes. Test error paths.",
+      "confidence": "high",
+      "sourceMode": "static",
+      "evidence": [
+        {
+          "path": "src/server.ts",
+          "source": "direct-file-read"
+        },
+        {
+          "path": "src/index.ts",
+          "source": "direct-file-read"
+        }
+      ]
+    },
+    {
+      "area": "Migrations / Database Schema",
+      "whyRisky": "high risk changes can affect Data model, All queries, ORM models, Seed data. Never edit existing migrations. Create new migrations only. Test rollback path.",
+      "confidence": "high",
+      "sourceMode": "static",
+      "evidence": [
+        {
+          "path": "src/server.ts",
+          "source": "direct-file-read"
+        },
+        {
+          "path": "src/index.ts",
+          "source": "direct-file-read"
+        }
+      ]
+    },
+    {
+      "area": "CI / Workflow Configuration",
+      "whyRisky": "medium risk changes can affect Build pipeline, Test automation, Deploy triggers. Verify workflow syntax. Test in a branch before merging. Check trigger conditions.",
+      "confidence": "medium",
+      "sourceMode": "static",
+      "evidence": [
+        {
+          "path": "src/server.ts",
+          "source": "direct-file-read"
+        },
+        {
+          "path": "src/index.ts",
+          "source": "direct-file-read"
+        }
+      ]
+    },
+    {
+      "area": "Configuration Files",
+      "whyRisky": "medium risk changes can affect Build output, Linting rules, Development environment. Validate config syntax. Run build after changes. Check for downstream effects.",
+      "confidence": "medium",
+      "sourceMode": "static",
+      "evidence": [
+        {
+          "path": "src/server.ts",
+          "source": "direct-file-read"
+        },
+        {
+          "path": "src/index.ts",
+          "source": "direct-file-read"
+        }
+      ]
+    }
+  ],
+  "contradictions": [],
+  "maintainerConfirmations": [
+    "Default branch: Could not determine the default branch. What branch should PRs target?"
+  ],
+  "aiUncertaintyNotes": [],
+  "reviewNotes": [
+    "Release process: No release process detected. How are new versions published?",
+    "Is the repository kind classification \"test-harness\" correct?",
+    "Are the identified risk areas complete, or are there additional high-risk paths?",
+    "Are the CI trigger interpretations correct?"
+  ],
+  "codebaseExplanation": "Control flow appears to start from `src/server.ts` and `src/index.ts`, then fan out into Core Runtime and Service or API Boundary. Supporting layers include Data and Migration Layer (schema, migration, or persistence paths that can carry higher change risk) and Verification Harness (automated tests and fixtures validating behavior and guardrails). Operationally, the repository includes migration-sensitive paths that should be edited conservatively, CI validation gates tied to contributor workflow, and explicit contributor guidance. The codebase shape suggests it is intentionally broad in repository signals (code, tests, docs, CI, risky paths) to evaluate tooling behavior. Peripheral but relevant areas include CI and Collaboration Signals.",
+  "majorFunctionalAreas": [
+    "Core Runtime",
+    "Service or API Boundary",
+    "Data and Migration Layer",
+    "Verification Harness"
+  ],
+  "likelyEntrypoints": [
+    "src/server.ts",
+    "src/index.ts"
+  ],
+  "centralModules": [
+    "src/server.ts",
+    "src/index.ts"
+  ],
+  "importantSupportingModules": [
+    "vitest.config.ts",
+    "eslint.config.js",
+    "tests/index.test.ts",
+    "tsconfig.json",
+    "src/utils/helpers.ts"
+  ],
+  "architecturalConfidence": "high",
+  "evidenceReferences": [
+    {
+      "path": "package.json description",
+      "source": "derived-signal"
+    },
+    {
+      "path": "README.md",
+      "source": "direct-file-read"
+    },
+    {
+      "path": "package.json",
+      "source": "direct-file-read"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "source": "direct-file-read"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "source": "direct-file-read"
+    },
+    {
+      "path": "src/index.ts",
+      "source": "direct-file-read"
+    },
+    {
+      "path": "src/server.ts",
+      "source": "direct-file-read"
+    },
+    {
+      "path": "src/utils/helpers.ts",
+      "source": "direct-file-read"
+    },
+    {
+      "path": "migrations/001_init.sql",
+      "source": "direct-file-read"
+    },
+    {
+      "path": "tests/index.test.ts",
+      "source": "direct-file-read"
+    },
+    {
+      "path": "CODEOWNERS",
+      "source": "direct-file-read"
+    }
+  ],
+  "evidenceByConclusion": [
+    {
+      "conclusionId": "repository-purpose",
+      "summary": "This repository appears to be a test-harness fixture primarily in TypeScript whose primary value is exercising repository-analysis behavior across realistic project signals rather than delivering a standalone product. Key codebase areas include Core Runtime, Service or API Boundary, and Data and Migration Layer. Runtime entrypoint signals center on `src/server.ts` and `src/index.ts`. Even when metadata references analysis tooling, this scanned repository appears to be the target fixture, not the analyzer implementation itself.",
+      "confidence": "high",
+      "sourceMode": "static",
+      "evidence": [
+        {
+          "path": "package.json description",
+          "source": "derived-signal"
+        },
+        {
+          "path": "README.md",
+          "source": "direct-file-read"
+        },
+        {
+          "path": "package.json",
+          "source": "direct-file-read"
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "source": "direct-file-read"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "source": "direct-file-read"
+        },
+        {
+          "path": "src/index.ts",
+          "source": "direct-file-read"
+        },
+        {
+          "path": "src/server.ts",
+          "source": "direct-file-read"
+        },
+        {
+          "path": "src/utils/helpers.ts",
+          "source": "direct-file-read"
+        },
+        {
+          "path": "migrations/001_init.sql",
+          "source": "direct-file-read"
+        },
+        {
+          "path": "tests/index.test.ts",
+          "source": "direct-file-read"
+        },
+        {
+          "path": "CODEOWNERS",
+          "source": "direct-file-read"
+        }
+      ],
+      "uncertainty": []
+    },
+    {
+      "conclusionId": "repository-kind",
+      "summary": "test-harness: Test-target repository designed to validate tooling against realistic repository signals.",
+      "confidence": "high",
+      "sourceMode": "static",
+      "evidence": [
+        {
+          "path": "package.json description",
+          "source": "derived-signal"
+        },
+        {
+          "path": "README.md",
+          "source": "direct-file-read"
+        },
+        {
+          "path": "package.json",
+          "source": "direct-file-read"
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "source": "direct-file-read"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "source": "direct-file-read"
+        },
+        {
+          "path": "src/index.ts",
+          "source": "direct-file-read"
+        }
+      ],
+      "uncertainty": []
+    },
+    {
+      "conclusionId": "why-this-repo-exists",
+      "summary": "The repository exists to exercise realistic repository signals for tooling, testing, or onboarding rather than to ship a standalone runtime surface.",
+      "confidence": "high",
+      "sourceMode": "static",
+      "evidence": [
+        {
+          "path": "package.json description",
+          "source": "derived-signal"
+        },
+        {
+          "path": "README.md",
+          "source": "direct-file-read"
+        },
+        {
+          "path": "package.json",
+          "source": "direct-file-read"
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "source": "direct-file-read"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "source": "direct-file-read"
+        },
+        {
+          "path": "src/index.ts",
+          "source": "direct-file-read"
+        }
+      ],
+      "uncertainty": []
+    },
+    {
+      "conclusionId": "codebase-explanation",
+      "summary": "Control flow appears to start from `src/server.ts` and `src/index.ts`, then fan out into Core Runtime and Service or API Boundary. Supporting layers include Data and Migration Layer (schema, migration, or persistence paths that can carry higher change risk) and Verification Harness (automated tests and fixtures validating behavior and guardrails). Operationally, the repository includes migration-sensitive paths that should be edited conservatively, CI validation gates tied to contributor workflow, and explicit contributor guidance. The codebase shape suggests it is intentionally broad in repository signals (code, tests, docs, CI, risky paths) to evaluate tooling behavior. Peripheral but relevant areas include CI and Collaboration Signals.",
+      "confidence": "high",
+      "sourceMode": "static",
+      "evidence": [
+        {
+          "path": "src/server.ts",
+          "source": "direct-file-read"
+        },
+        {
+          "path": "src/index.ts",
+          "source": "direct-file-read"
+        },
+        {
+          "path": "package.json description",
+          "source": "derived-signal"
+        },
+        {
+          "path": "README.md",
+          "source": "direct-file-read"
+        },
+        {
+          "path": "package.json",
+          "source": "direct-file-read"
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "source": "direct-file-read"
+        }
+      ],
+      "uncertainty": []
+    },
+    {
+      "conclusionId": "edit-risk-workflow",
+      "summary": "migrations: Database migrations can be destructive and order-dependent .github/workflows: CI/CD changes affect the build pipeline for all contributors Core Runtime (src/, lib/, app/): high risk changes can affect All downstream consumers, API surface, Tests. Run full test suite. Keep changes scoped. Verify imports and exports. Routes / API / Server: high risk changes can affect Request handling, Response contracts, Middleware, Client consumers. Verify endpoint contracts. Check request/response shapes. Test error paths.",
+      "confidence": "high",
+      "sourceMode": "static",
+      "evidence": [
+        {
+          "path": "migrations",
+          "source": "derived-signal"
+        },
+        {
+          "path": ".github/workflows",
+          "source": "inventory-metadata"
+        },
+        {
+          "path": "tests",
+          "source": "derived-signal"
+        },
+        {
+          "path": "src/server.ts",
+          "source": "direct-file-read"
+        },
+        {
+          "path": "src/index.ts",
+          "source": "direct-file-read"
+        }
+      ],
+      "uncertainty": []
+    }
+  ],
+  "observedSignals": [
+    "Description states: \"A sample Node.js project for testing RepoPilot analysis\".",
+    "README opening description: \"A sample project used for testing RepoPilot repository analysis.\".",
+    "Manifest main entry: \"dist/index.js\".",
+    "Manifest scripts include: build, test, lint, typecheck.",
+    "Primary language is TypeScript (71% of scanned files).",
+    "Test framework evidence: vitest.",
+    "Lint/format tools detected: ESLint, Prettier.",
+    "Build system signals: npm scripts.",
+    "Contributor guidance file detected.",
+    "CI workflow configuration detected."
+  ],
+  "synthesizedSignals": [
+    "Fixture/example keywords found in repo metadata.",
+    "Testing/validation intent language detected.",
+    "Strong explicit fixture/test-target identity language (1 signals).",
+    "Breadth-of-signals pattern: repository covers backend, frontend, tests, migrations, and CI — consistent with intentional signal diversity for testing.",
+    "Runtime shape detected as backend service with data/migration layer with test harness, but repository kind is classified as test-harness."
+  ],
+  "synthesisSource": "static",
+  "sectionConfidence": {
+    "repositoryIdentity": "high",
+    "codebaseStructure": "high",
+    "editRiskWorkflow": "high",
+    "review": "high",
+    "finalSynthesis": "high"
+  },
+  "sectionSourceModes": {
+    "repositoryIdentity": "static",
+    "codebaseStructure": "static",
+    "editRiskWorkflow": "static",
+    "review": "static",
+    "finalSynthesis": "static"
+  },
+  "fileCoverageSummary": {
+    "repositoryScale": "small",
+    "filesInventoried": 19,
+    "meaningfulFiles": 14,
+    "totalMeaningfulLines": 94,
+    "filesSelectedForDeepReading": 14,
+    "filesFullyRead": 14,
+    "filesPartiallyRead": 0,
+    "filesSummarized": 0,
+    "filesExcluded": 5,
+    "filesDeliveredToAI": 0,
+    "chunksPrepared": 14,
+    "chunksDeliveredToAI": 0,
+    "fullReadFeasible": true,
+    "strategySummary": "Repository classified as small; full reading is feasible, so all meaningful text files are selected for direct analysis (14 files, 14 chunk slices).",
+    "excluded": [
+      {
+        "path": ".prettierrc",
+        "reason": "File was inventoried but not selected for deep semantic reading."
+      },
+      {
+        "path": "CLAUDE.md",
+        "reason": "Generated or build artifact; excluded from semantic analysis."
+      },
+      {
+        "path": "REPO-BRIEF.md",
+        "reason": "Generated or build artifact; excluded from semantic analysis."
+      },
+      {
+        "path": "report.json",
+        "reason": "Generated or build artifact; excluded from semantic analysis."
+      },
+      {
+        "path": "report.md",
+        "reason": "Generated or build artifact; excluded from semantic analysis."
+      }
+    ],
+    "uncoveredHighImportanceFiles": []
+  },
+  "aiAssistedAnalysisEnabled": false,
+  "aiProvider": null,
+  "aiModel": null,
+  "aiSynthesisTimestamp": null,
+  "aiKeyInsights": [],
+  "aiArchitecturalObservations": [],
+  "aiRiskAreas": [],
+  "structuredContradictions": [],
+  "genuineContradictions": [],
+  "ambiguityIssues": [],
+  "categorizedNotes": [
+    {
+      "category": "review-checkpoint",
+      "statement": "Is the repository kind classification \"test-harness\" correct?",
+      "confidence": "high",
+      "evidence": [
+        "Fixture/example keywords found in repo metadata.",
+        "Testing/validation intent language detected.",
+        "Strong explicit fixture/test-target identity language (1 signals).",
+        "Breadth-of-signals pattern: repository covers backend, frontend, tests, migrations, and CI — consistent with intentional signal diversity for testing."
+      ],
+      "blocking": false
+    }
+  ]
+}
+

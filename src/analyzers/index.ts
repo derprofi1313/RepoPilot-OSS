@@ -1,0 +1,16 @@
+export { analyzeLanguages } from './languages.js';
+export { analyzePackageManagers } from './package-managers.js';
+export { analyzeBuildSystems } from './build-systems.js';
+export { analyzeTestSystems } from './test-systems.js';
+export { analyzeLinting } from './linting.js';
+export { analyzeCI } from './ci.js';
+export { analyzeDocs } from './docs.js';
+export { analyzeGit } from './git.js';
+export { analyzeStructure } from './structure.js';
+export { analyzeReleases } from './releases.js';
+export { analyzeContributing } from './contributing.js';
+export { analyzeDescription } from './description.js';
+export { synthesizeProjectPurpose, synthesizeRepositoryUnderstanding, toProjectPurpose } from './purpose.js';
+export { analyzeCommands } from './commands.js';
+export { analyzeUnknowns } from './unknowns.js';
+export { synthesizeTrustLedger } from './trust.js';
