@@ -7,7 +7,7 @@ export default defineConfig([
     dts: true,
     clean: true,
     sourcemap: true,
-    target: 'node18',
+    target: 'node22',
     banner: { js: '#!/usr/bin/env node' },
   },
   {
@@ -15,6 +15,6 @@ export default defineConfig([
     format: ['esm'],
     dts: true,
     sourcemap: true,
-    target: 'node18',
+    target: 'node22',
   },
 ]);

@@ -137,10 +137,21 @@ function Pause-Continue {
 
 # --- Environment Checks --------------------------------------------------------
 
+function Test-NodeVersionSupported {
+    param([string]$Version)
+
+    try {
+        $parsed = [version]$Version.Trim().TrimStart('v')
+        return ($parsed.Major -gt 22) -or
+            ($parsed.Major -eq 22 -and $parsed.Minor -ge 12)
+    } catch { return $false }
+}
+
 function Test-NodeAvailable {
     try {
-        $null = & node --version 2>$null
-        return $true
+        $version = & node --version 2>$null
+        if ($LASTEXITCODE -ne 0) { return $false }
+        return Test-NodeVersionSupported ([string]$version)
     } catch { return $false }
 }
 
@@ -828,11 +839,15 @@ function Invoke-Diagnostics {
 
     # Node.js
     $nodeVer = Get-NodeVersion
-    if ($nodeVer) {
+    if ($nodeVer -and (Test-NodeAvailable)) {
         Write-Ok "Node.js: $nodeVer"
+    } elseif ($nodeVer) {
+        Write-Err "Node.js: $nodeVer (version 22.12 or later required)"
+        Write-Info 'Install Node.js 22.12+ from https://nodejs.org and restart.'
+        $allOk = $false
     } else {
         Write-Err 'Node.js: NOT FOUND'
-        Write-Info 'Install Node.js 18+ from https://nodejs.org and restart.'
+        Write-Info 'Install Node.js 22.12+ from https://nodejs.org and restart.'
         $allOk = $false
     }
 
@@ -1015,14 +1030,28 @@ function Invoke-FirstRunSetup {
     #>
 
     # Check Node.js
-    if (-not (Test-NodeAvailable)) {
+    $nodeVersion = Get-NodeVersion
+    if (-not $nodeVersion) {
         Write-Banner
         Write-Section 'Setup Required'
         Write-Err 'Node.js is not installed or not in PATH.'
         Write-Host ''
-        Write-Info 'RepoPilot requires Node.js 18 or later.'
+        Write-Info 'RepoPilot requires Node.js 22.12 or later.'
         Write-Info 'Download from: https://nodejs.org'
         Write-Info 'After installing, close and reopen this window.'
+        Write-Host ''
+        Pause-Continue
+        return $false
+    }
+
+    if (-not (Test-NodeVersionSupported $nodeVersion)) {
+        Write-Banner
+        Write-Section 'Setup Required'
+        Write-Err "Node.js $nodeVersion is not supported."
+        Write-Host ''
+        Write-Info 'RepoPilot requires Node.js 22.12 or later.'
+        Write-Info 'Download from: https://nodejs.org'
+        Write-Info 'After upgrading, close and reopen this window.'
         Write-Host ''
         Pause-Continue
         return $false

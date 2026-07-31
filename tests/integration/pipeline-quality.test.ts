@@ -7,8 +7,6 @@ import {
 import {
   collectGenuineContradictions,
   collectAmbiguityIssues,
-  collectInternalIssues,
-  collectStructuredContradictions,
   createTypedContradiction,
 } from '../../src/output-normalization.js';
 import {
@@ -18,13 +16,12 @@ import {
   generateExplainRepo,
 } from '../../src/generators/index.js';
 import { synthesizeTrustLedger } from '../../src/analyzers/index.js';
-import { fixturePath, fixtureContext, createMockContext } from '../helpers.js';
+import { fixturePath, createMockContext } from '../helpers.js';
 import type {
   AnalysisResult,
   ContradictionType,
   RepositoryFileKind,
   RepositoryKind,
-  StructuredContradiction,
 } from '../../src/types.js';
 
 // ============================================================
@@ -135,11 +132,6 @@ describe('small-repo full-read behavior', () => {
   it('evidence pack includes all meaningful files for small repos', async () => {
     const result = await analyze(fixturePath('sample-node-project'));
     if (result.repositoryInventory.coverageSummary.fullReadFeasible && result.evidencePack) {
-      const meaningfulPaths = new Set(
-        result.repositoryInventory.classifiedFiles
-          .filter(f => f.relevant && f.text)
-          .map(f => f.path),
-      );
       const evidencePaths = new Set(result.evidencePack.entries.map(e => e.path));
       // At minimum, high-importance files should all be in the evidence pack
       const highImportance = result.repositoryInventory.classifiedFiles.filter(

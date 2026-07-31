@@ -70,7 +70,10 @@ export async function validateConnection(config: AIProviderConfig): Promise<{ va
     return { valid: false, error: 'Empty response from provider' };
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Unknown error';
-    return { valid: false, error: message };
+    const withoutConfiguredKey = config.apiKey
+      ? message.replaceAll(config.apiKey, '***')
+      : message;
+    return { valid: false, error: sanitizeError(withoutConfiguredKey) };
   }
 }
 

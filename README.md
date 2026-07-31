@@ -1,5 +1,9 @@
 # RepoPilot OSS
 
+[![CI](https://github.com/derprofi1313/RepoPilot-OSS/actions/workflows/ci.yml/badge.svg)](https://github.com/derprofi1313/RepoPilot-OSS/actions/workflows/ci.yml)
+[![Node.js 22.12+](https://img.shields.io/badge/Node.js-22.12%2B-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 **Hybrid repository intelligence for maintainers and coding agents.**
 
 RepoPilot scans your codebase and generates structured operating manuals for AI coding agents (Claude Code, Cursor, Copilot, Codex, Windsurf) and audit reports for human maintainers. It combines deterministic static analysis with optional AI-assisted synthesis, keeping facts strictly separated from interpretation.
@@ -80,7 +84,7 @@ Or run without installing:
 npx repopilot scan /path/to/repo
 ```
 
-**Requirements:** Node.js 18+
+**Requirements:** Node.js 22.12+
 
 ---
 
